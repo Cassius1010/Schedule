@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Residence Voting</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Residence Voting
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+    </div>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Student Login</h1>
+
+        <p>Login to access the voting system.</p>
+
+        <form id="loginForm">
+
+            <input
+                type="text"
+                id="studentId"
+                placeholder="Student ID"
+                required>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required>
+
+            <div class="buttons">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+                    Login
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p>
+            Don't have an account?
+            <a href="register.html">Register here</a>
+        </p>
+
+    </div>
+
+</section>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const studentId = document.getElementById("studentId").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    const data = new URLSearchParams();
+
+    data.append("studentId", studentId);
+    data.append("password", password);
+
+    try {
+
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: data
+        });
+
+        const result = await response.text();
+
+        message.textContent = result;
+
+        if (result === "Login successful") {
+
+            localStorage.setItem("studentId", studentId);
+
+            window.location.href = "vote.html";
+        }
+
+    } catch (error) {
+
+        message.textContent = "Could not connect to the server.";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+

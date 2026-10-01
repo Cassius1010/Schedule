@@ -1,0 +1,26 @@
+{
+    "id": "/index.html",
+    "name": "Residence Voting System",
+    "short_name": "Residence Voting",
+    "description": "Residence transport voting and scheduling system",
+    "start_url": "/index.html",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#f4f6f8",
+    "theme_color": "#1f2937",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "/icons/logo-512.png",
+            "sizes": "212x298",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/home-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

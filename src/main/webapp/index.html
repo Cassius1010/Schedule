@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Residence Voting</title>
+
+<link rel="stylesheet" href="/style.css">
+
+<link rel="manifest" href="/manifest.json">
+
+
+</head>
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <img src="/icons/logo-512.png"
+             alt="Residence Voting Logo">
+
+        <span>Residence Voting</span>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/index.html">
+
+            <img src="/icons/home-192.png"
+                 alt="Home">
+
+            Home
+
+        </a>
+
+        <a href="/register.html">
+            Register
+        </a>
+
+        <a href="/login.html">
+            Login
+        </a>
+
+    </div>
+
+</nav>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Residence Voting System
+        </h1>
+
+        <p>
+            Welcome to the Residence Voting System.
+        </p>
+
+        <p>
+            Register or login to participate
+            in residence transport time voting.
+        </p>
+
+        <div class="buttons">
+
+            <a href="/register.html"
+               class="btn btn-primary">
+
+                Register
+
+            </a>
+
+            <a href="/login.html"
+               class="btn btn-secondary">
+
+                Login
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+    if ("serviceWorker" in navigator) {
+
+        window.addEventListener("load", function () {
+
+            navigator.serviceWorker
+                .register("/service-worker.js")
+
+                .then(function () {
+
+                    console.log(
+                        "Service worker registered"
+                    );
+
+                })
+
+                .catch(function (error) {
+
+                    console.log(
+                        "Service worker registration failed:",
+                        error
+                    );
+
+                });
+
+        });
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

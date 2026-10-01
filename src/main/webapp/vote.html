@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vote - Residence Voting</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Residence Voting
+        </div>
+
+        <div class="nav-links">
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="results.html">
+                Results
+            </a>
+
+            <a href="index.html"
+               onclick="logout()">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Cast Your Vote
+            </h1>
+
+            <p>
+                Select your transport date and time.
+            </p>
+
+
+            <form id="voteForm">
+
+
+                <label for="weekday">
+                    Select Weekday
+                </label>
+
+                <select id="weekday"
+                        required>
+
+                    <option value="">
+                        Select Weekday
+                    </option>
+
+                    <option value="Monday">
+                        Monday
+                    </option>
+
+                    <option value="Tuesday">
+                        Tuesday
+                    </option>
+
+                    <option value="Wednesday">
+                        Wednesday
+                    </option>
+
+                    <option value="Thursday">
+                        Thursday
+                    </option>
+
+                    <option value="Friday">
+                        Friday
+                    </option>
+
+                    <option value="Saturday">
+                        Saturday
+                    </option>
+
+                    <option value="Sunday">
+                        Sunday
+                    </option>
+
+                </select>
+
+
+                <label for="voteDate">
+                    Date
+                </label>
+
+                <input type="text"
+                       id="voteDate"
+                       readonly
+                       placeholder="Date will be calculated automatically">
+
+
+                <label for="period">
+                    Period
+                </label>
+
+                <select id="period"
+                        required>
+
+                    <option value="">
+                        Select Period
+                    </option>
+
+                    <option value="Morning">
+                        Morning
+                    </option>
+
+                    <option value="Afternoon">
+                        Afternoon
+                    </option>
+
+                    <option value="Evening">
+                        Evening
+                    </option>
+
+                </select>
+
+
+                <label for="time">
+                    Time
+                </label>
+
+                <select id="time"
+                        required>
+
+                    <option value="">
+                        Select Time
+                    </option>
+
+                </select>
+
+
+                <label for="pickupLocation">
+                    Pickup Location
+                </label>
+
+                <textarea id="pickupLocation"
+                          rows="4"
+                          placeholder="Enter your pickup location"
+                          required></textarea>
+
+
+                <button type="submit">
+                    Submit Vote
+                </button>
+
+            </form>
+
+
+            <p id="message"></p>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        const studentId =
+            localStorage.getItem("studentId");
+
+
+        if (
+            localStorage.getItem("userType")
+            !== "tenant"
+            ||
+            !studentId
+        ) {
+
+            window.location.replace(
+                "/login.html"
+            );
+
+        }
+
+
+        const weekday =
+            document.getElementById("weekday");
+
+
+        const voteDate =
+            document.getElementById("voteDate");
+
+
+        const period =
+            document.getElementById("period");
+
+
+        const time =
+            document.getElementById("time");
+
+
+        const pickupLocation =
+            document.getElementById("pickupLocation");
+
+
+        const message =
+            document.getElementById("message");
+
+
+        weekday.addEventListener(
+            "change",
+            function() {
+
+                calculateDate();
+
+            }
+        );
+
+
+        period.addEventListener(
+            "change",
+            function() {
+
+                time.innerHTML =
+                    '<option value="">Select Time</option>';
+
+
+                if (period.value === "Morning") {
+
+                    addTime("07:30");
+                    addTime("08:30");
+                    addTime("09:30");
+
+                }
+
+
+                if (period.value === "Afternoon") {
+
+                    addTime("13:30");
+                    addTime("14:30");
+                    addTime("15:30");
+
+                }
+
+
+                if (period.value === "Evening") {
+
+                    addTime("17:30");
+                    addTime("18:30");
+                    addTime("19:30");
+
+                }
+
+            }
+        );
+
+
+        function addTime(value) {
+
+            const option =
+                document.createElement("option");
+
+            option.value = value;
+
+            option.textContent = value;
+
+            time.appendChild(option);
+
+        }
+
+
+        function calculateDate() {
+
+            if (!weekday.value) {
+
+                voteDate.value = "";
+
+                return;
+            }
+
+
+            const days = {
+
+                Sunday: 0,
+
+                Monday: 1,
+
+                Tuesday: 2,
+
+                Wednesday: 3,
+
+                Thursday: 4,
+
+                Friday: 5,
+
+                Saturday: 6
+
+            };
+
+
+            const today =
+                new Date();
+
+
+            today.setHours(
+                0,
+                0,
+                0,
+                0
+            );
+
+
+            const targetDay =
+                days[weekday.value];
+
+
+            const currentDay =
+                today.getDay();
+
+
+            let difference =
+                targetDay - currentDay;
+
+
+            if (difference < 0) {
+
+                difference += 7;
+
+            }
+
+
+            const selectedDate =
+                new Date(today);
+
+
+            selectedDate.setDate(
+                today.getDate()
+                + difference
+            );
+
+
+            const year =
+                selectedDate.getFullYear();
+
+
+            const month =
+                String(
+                    selectedDate.getMonth() + 1
+                ).padStart(2, "0");
+
+
+            const day =
+                String(
+                    selectedDate.getDate()
+                ).padStart(2, "0");
+
+
+            voteDate.value =
+                year + "-"
+                + month + "-"
+                + day;
+
+        }
+
+
+        document.getElementById(
+            "voteForm"
+        ).addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                message.textContent =
+                    "Submitting vote...";
+
+
+                const data = {
+
+                    studentId:
+                        studentId,
+
+                    voteDate:
+                        voteDate.value,
+
+                    weekday:
+                        weekday.value,
+
+                    period:
+                        period.value,
+
+                    time:
+                        time.value,
+
+                    pickupLocation:
+                        pickupLocation.value
+
+                };
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/api/vote",
+                            {
+
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify(data)
+
+                            }
+                        );
+
+
+                    const result =
+                        await response.text();
+
+
+                    message.textContent =
+                        result;
+
+
+                    if (
+                        result ===
+                        "Vote submitted successfully"
+                    ) {
+
+                        document.getElementById(
+                            "voteForm"
+                        ).reset();
+
+                        voteDate.value = "";
+
+                        time.innerHTML =
+                            '<option value="">Select Time</option>';
+
+                    }
+
+                } catch (error) {
+
+                    message.textContent =
+                        "Could not submit vote.";
+
+                }
+
+            }
+        );
+
+
+        function logout() {
+
+            localStorage.removeItem(
+                "studentId"
+            );
+
+            localStorage.removeItem(
+                "userType"
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+

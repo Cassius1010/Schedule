@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Residence Voting</title>
+</head>
+
+<body>
+
+<h1>Residence Transport Voting</h1>
+
+<form id="voteForm">
+
+```
+<p>
+    Student ID:
+</p>
+
+<input
+    type="text"
+    id="studentId"
+    required
+>
+
+<p>
+    Transport:
+</p>
+
+<select id="transport" required>
+
+    <option value="">
+        Select Transport
+    </option>
+
+    <option value="Shuttle">
+        Shuttle Bus
+    </option>
+
+    <option value="Taxi">
+        Taxi Pool
+    </option>
+
+    <option value="Uber/Bolt">
+        Uber / Bolt
+    </option>
+
+    <option value="None">
+        No Transport
+    </option>
+
+</select>
+
+<p>
+    Time:
+</p>
+
+<select id="time" required>
+
+    <option value="">
+        Select Time
+    </option>
+
+    <option value="07:00">
+        07:00
+    </option>
+
+    <option value="07:30">
+        07:30
+    </option>
+
+    <option value="08:00">
+        08:00
+    </option>
+
+</select>
+
+<br><br>
+
+<button type="submit">
+    VOTE
+</button>
+```
+
+</form>
+
+<h2 id="message"></h2>
+
+<script>
+
+document.getElementById("voteForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const studentId =
+        document.getElementById("studentId").value;
+
+    const transport =
+        document.getElementById("transport").value;
+
+    const time =
+        document.getElementById("time").value;
+
+    const message =
+        document.getElemen

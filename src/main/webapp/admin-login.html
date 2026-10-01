@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Driver Login - Residence Voting</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Residence Voting
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Driver Login
+            </h1>
+
+            <p>
+                Login to access the driver dashboard.
+            </p>
+
+
+            <form id="adminLoginForm">
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Username"
+                    required
+                >
+
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required
+                >
+
+
+                <div class="buttons">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
+
+                        Login
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <p id="message"></p>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        document
+            .getElementById("adminLoginForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+
+                const username =
+                    document.getElementById("username").value;
+
+                const password =
+                    document.getElementById("password").value;
+
+                const message =
+                    document.getElementById("message");
+
+
+                const data =
+                    new URLSearchParams();
+
+                data.append(
+                    "username",
+                    username
+                );
+
+                data.append(
+                    "password",
+                    password
+                );
+
+
+                try {
+
+                    const response =
+                        await fetch("/api/admin/login", {
+
+                            method: "POST",
+
+                            headers: {
+
+                                "Content-Type":
+                                    "application/x-www-form-urlencoded"
+
+                            },
+
+                            body: data
+
+                        });
+
+
+                    const result =
+                        await response.text();
+
+
+                    if (
+                        result.trim() ===
+                        "Admin login successful"
+                    ) {
+
+                        localStorage.setItem(
+                            "adminLoggedIn",
+                            "true"
+                        );
+
+                        window.location.replace(
+                            "/admin-dashboard.html"
+                        );
+
+                    } else {
+
+                        message.textContent =
+                            result;
+
+                    }
+
+
+                } catch (error) {
+
+                    message.textContent =
+                        "Could not connect to the server.";
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>
+

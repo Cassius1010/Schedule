@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Results - Residence Voting</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <img src="/icons/logo-512.png" alt="Residence Voting Logo">
+            <span>Residence Voting</span>
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="/vote.html">
+                Vote
+            </a>
+
+            <a href="/results.html">
+                Results
+            </a>
+
+            <a href="/index.html" onclick="logout()">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Residence Voting Results
+            </h1>
+
+            <p>
+                Current residence transport voting results.
+            </p>
+
+
+            <div class="results-box">
+
+                <h2>Voting Results</h2>
+
+                <div id="resultsContainer">
+                    Loading results...
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        if (
+            localStorage.getItem("userType") !== "tenant" ||
+            !localStorage.getItem("studentId")
+        ) {
+            window.location.replace("/login.html");
+        }
+
+
+        async function loadResults() {
+
+            try {
+
+                const response =
+                    await fetch("/api/results");
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Failed to load results"
+                    );
+
+                }
+
+
+                const results =
+                    await response.json();
+
+
+                const container =
+                    document.getElementById(
+                        "resultsContainer"
+                    );
+
+
+                container.innerHTML = "";
+
+
+                Object.keys(results).forEach(
+                    function(key) {
+
+                        const result =
+                            document.createElement(
+                                "p"
+                            );
+
+
+                        result.textContent =
+                            key +
+                            ": " +
+                            results[key] +
+                            " votes";
+
+
+                        container.appendChild(
+                            result
+                        );
+
+                    }
+                );
+
+
+            } catch (error) {
+
+                document.getElementById(
+                    "resultsContainer"
+                ).textContent =
+                    "Could not load results.";
+
+                console.log(error);
+
+            }
+
+        }
+
+
+        loadResults();
+
+
+        function logout() {
+
+            localStorage.removeItem(
+                "studentId"
+            );
+
+            localStorage.removeItem(
+                "userType"
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

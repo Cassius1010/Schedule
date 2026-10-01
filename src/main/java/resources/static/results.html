@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Results - Residence Voting</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Residence Voting
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="vote.html">Vote</a>
+
+        <a href="results.html">Results</a>
+
+    </div>
+
+</nav>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Voting Results</h1>
+
+        <p>Current residence voting results</p>
+
+
+        <div class="results">
+
+
+            <div class="result-card">
+
+                <h2>Morning</h2>
+
+                <h3>07:30</h3>
+
+                <p id="morning0730">
+                    0 votes
+                </p>
+
+                <h3>08:30</h3>
+
+                <p id="morning0830">
+                    0 votes
+                </p>
+
+                <h3>09:30</h3>
+
+                <p id="morning0930">
+                    0 votes
+                </p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h2>Afternoon</h2>
+
+                <h3>13:30</h3>
+
+                <p id="afternoon1330">
+                    0 votes
+                </p>
+
+                <h3>14:30</h3>
+
+                <p id="afternoon1430">
+                    0 votes
+                </p>
+
+                <h3>15:30</h3>
+
+                <p id="afternoon1530">
+                    0 votes
+                </p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <h2>Evening</h2>
+
+                <h3>17:30</h3>
+
+                <p id="evening1730">
+                    0 votes
+                </p>
+
+                <h3>18:30</h3>
+
+                <p id="evening1830">
+                    0 votes
+                </p>
+
+                <h3>19:30</h3>
+
+                <p id="evening1930">
+                    0 votes
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="buttons">
+
+            <a href="vote.html"
+               class="btn btn-primary">
+
+                Vote Now
+
+            </a>
+
+            <button
+                class="btn btn-secondary"
+                onclick="loadResults()">
+
+                Refresh Results
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+async function loadResults() {
+
+    try {
+
+        const response = await fetch("/api/results");
+
+        const results = await response.json();
+
+
+        document.getElementById("morning0730").textContent =
+            results["Morning - 07:30"] + " votes";
+
+        document.getElementById("morning0830").textContent =
+            results["Morning - 08:30"] + " votes";
+
+        document.getElementById("morning0930").textContent =
+            results["Morning - 09:30"] + " votes";
+
+
+        document.getElementById("afternoon1330").textContent =
+            results["Afternoon - 13:30"] + " votes";
+
+        document.getElementById("afternoon1430").textContent =
+            results["Afternoon - 14:30"] + " votes";
+
+        document.getElementById("afternoon1530").textContent =
+            results["Afternoon - 15:30"] + " votes";
+
+
+        document.getElementById("evening1730").textContent =
+            results["Evening - 17:30"] + " votes";
+
+        document.getElementById("evening1830").textContent =
+            results["Evening - 18:30"] + " votes";
+
+        document.getElementById("evening1930").textContent =
+            results["Evening - 19:30"] + " votes";
+
+    }
+
+    catch (error) {
+
+        console.log("Could not load results.");
+
+    }
+
+}
+
+
+loadResults();
+
+</script>
+
+
+</body>
+
+</html>
+

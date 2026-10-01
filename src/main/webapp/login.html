@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Login - Residence Voting</title>
+
+<link rel="stylesheet"
+      href="/style.css">
+```
+
+</head>
+
+<body>
+
+```
+<nav class="navbar">
+
+    <div class="logo">
+
+        <img src="/icons/logo-512.png"
+             alt="Residence Voting Logo">
+
+        <span>Residence Voting</span>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/index.html">
+
+            <img src="/icons/home-192.png"
+                 alt="Home">
+
+            Home
+
+        </a>
+
+        <a href="/register.html">
+            Register
+        </a>
+
+    </div>
+
+</nav>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Residence Voting Login
+        </h1>
+
+        <p>
+            Choose how you want to login.
+        </p>
+
+
+        <div class="results-box">
+
+            <h2>
+                Login As
+            </h2>
+
+
+            <select id="userType">
+
+                <option value="">
+                    Select account type
+                </option>
+
+                <option value="tenant">
+                    Tenant
+                </option>
+
+                <option value="admin">
+                    Admin / Driver
+                </option>
+
+            </select>
+
+
+            <br>
+            <br>
+
+
+            <form id="loginForm">
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Student ID"
+                    required
+                >
+
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required
+                >
+
+
+                <div class="buttons">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
+
+                        Login
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <p id="message"></p>
+
+
+            <p id="registerMessage">
+
+                Don't have a tenant account?
+
+                <a href="/register.html">
+                    Register here
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+    const userType =
+        document.getElementById("userType");
+
+    const username =
+        document.getElementById("username");
+
+    const registerMessage =
+        document.getElementById("registerMessage");
+
+
+    userType.addEventListener(
+        "change",
+        function() {
+
+            if (userType.value === "tenant") {
+
+                username.placeholder =
+                    "Student ID";
+
+                registerMessage.style.display =
+                    "block";
+
+            }
+
+            if (userType.value === "admin") {
+
+                username.placeholder =
+                    "Admin Username";
+
+                registerMessage.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+
+    document
+        .getElementById("loginForm")
+        .addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const selectedType =
+                    userType.value;
+
+
+                const usernameValue =
+                    username.value;
+
+
+                const passwordValue =
+                    document
+                        .getElementById("password")
+                        .value;
+
+
+                const message =
+                    document
+                        .getElementById("message");
+
+
+                if (selectedType === "") {
+
+                    message.textContent =
+                        "Please select an account type.";
+
+                    return;
+
+                }
+
+
+                const data =
+                    new URLSearchParams();
+
+
+                data.append(
+                    "password",
+                    passwordValue
+                );
+
+
+                let loginURL;
+
+
+                if (selectedType === "tenant") {
+
+                    loginURL =
+                        "/api/login";
+
+                    data.append(
+                        "studentId",
+                        usernameValue
+                    );
+
+                }
+
+
+                if (selectedType === "admin") {
+
+                    loginURL =
+                        "/api/admin/login";
+
+                    data.append(
+                        "username",
+                        usernameValue
+                    );
+
+                }
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            loginURL,
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/x-www-form-urlencoded"
+                                },
+
+                                body: data
+                            }
+                        );
+
+
+                    const result =
+                        await response.text();
+
+
+                    if (
+                        selectedType === "tenant" &&
+                        result.trim() ===
+                        "Login successful"
+                    ) {
+
+                        localStorage.setItem(
+                            "studentId",
+                            usernameValue
+                        );
+
+                        localStorage.setItem(
+                            "userType",
+                            "tenant"
+                        );
+
+
+                        window.location.replace(
+                            "/dashboard.html"
+                        );
+
+                        return;
+
+                    }
+
+
+                    if (
+                        selectedType === "admin" &&
+                        result.trim() ===
+                        "Admin login successful"
+                    ) {
+
+                        localStorage.setItem(
+                            "adminLoggedIn",
+                            "true"
+                        );
+
+                        localStorage.setItem(
+                            "userType",
+                            "admin"
+                        );
+
+
+                        window.location.replace(
+                            "/admin-dashboard.html"
+                        );
+
+                        return;
+
+                    }
+
+
+                    message.textContent =
+                        result;
+
+
+                } catch (error) {
+
+                    message.textContent =
+                        "Could not connect to the server.";
+
+                }
+
+            }
+        );
+
+</script>
+```
+
+</body>
+
+</html>

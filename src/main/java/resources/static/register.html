@@ -1,0 +1,132 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Residence Voting</title>
+
+    <link rel="stylesheet"
+          href="/style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <img src="/icons/logo.png"
+                 alt="Residence Voting Logo">
+
+            <span>Residence Voting</span>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/index.html">
+
+                <img src="/icons/home.png"
+                     alt="Home">
+
+                Home
+
+            </a>
+
+            <a href="/register.html">
+                Register
+            </a>
+
+            <a href="/login.html">
+                Login
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="form-section">
+
+        <div class="form-container">
+
+            <h1>
+                Create Your Account
+            </h1>
+
+            <p>
+                Register to participate in residence voting.
+            </p>
+
+
+            <form action="/api/admin/register"
+                  method="post">
+
+                <label for="studentId">
+                    Student ID
+                </label>
+
+                <input type="text"
+                       id="studentId"
+                       name="studentId"
+                       placeholder="Enter your student ID"
+                       required>
+
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       required>
+
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <input type="password"
+                       id="confirmPassword"
+                       name="confirmPassword"
+                       placeholder="Confirm your password"
+                       required>
+
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Register
+
+                </button>
+
+            </form>
+
+
+            <p class="form-link">
+
+                Already have an account?
+
+                <a href="/login.html">
+                    Login here
+                </a>
+
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>
+```

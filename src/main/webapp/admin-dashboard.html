@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Residence Voting</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <img src="/icons/logo-512.png"
+                 alt="Residence Voting Logo">
+
+            <span>Residence Voting - Admin</span>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/admin-dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="/index.html"
+               onclick="logout()">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Admin / Driver Dashboard
+            </h1>
+
+            <p>
+                Manage registered students and view the transport schedule.
+            </p>
+
+
+            <div class="admin-menu">
+
+                <button
+                    class="admin-menu-button"
+                    onclick="showStudents()">
+
+                    Registered Students
+
+                </button>
+
+
+                <button
+                    class="admin-menu-button"
+                    onclick="showVotes()">
+
+                    Transport Schedule
+
+                </button>
+
+            </div>
+
+
+            <!-- REGISTERED STUDENTS -->
+
+            <div
+                id="studentsSection"
+                class="admin-section"
+                style="display: none;">
+
+                <h2>
+                    Registered Students
+                </h2>
+
+
+                <h3 id="totalUsers">
+                    Total Students: 0
+                </h3>
+
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Student ID
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="usersTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- TRANSPORT SCHEDULE -->
+
+            <div
+                id="votesSection"
+                class="admin-section"
+                style="display: none;">
+
+                <h2>
+                    Select Transport Day
+                </h2>
+
+
+                <label for="weekday">
+                    Select Weekday
+                </label>
+
+
+                <select id="weekday">
+
+                    <option value="">
+                        Select Weekday
+                    </option>
+
+                    <option value="Monday">
+                        Monday
+                    </option>
+
+                    <option value="Tuesday">
+                        Tuesday
+                    </option>
+
+                    <option value="Wednesday">
+                        Wednesday
+                    </option>
+
+                    <option value="Thursday">
+                        Thursday
+                    </option>
+
+                    <option value="Friday">
+                        Friday
+                    </option>
+
+                    <option value="Saturday">
+                        Saturday
+                    </option>
+
+                    <option value="Sunday">
+                        Sunday
+                    </option>
+
+                </select>
+
+
+                <label for="voteDate">
+                    Date
+                </label>
+
+
+                <input
+                    type="text"
+                    id="voteDate"
+                    readonly
+                    placeholder="Date will be calculated automatically">
+
+
+                <br>
+                <br>
+
+
+                <button
+                    class="admin-menu-button"
+                    onclick="loadVotes()">
+
+                    View Schedule
+
+                </button>
+
+
+                <h2 id="selectedDate">
+                    Select a day to view the schedule.
+                </h2>
+
+
+                <h3 id="totalVotes">
+                    Total Passengers: 0
+                </h3>
+
+
+                <!-- MORNING -->
+
+                <div class="admin-section">
+
+                    <h2>
+                        Morning
+                    </h2>
+
+                    <h3 id="morningCount">
+                        Passengers: 0
+                    </h3>
+
+
+                    <table class="admin-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Time
+                                </th>
+
+                                <th>
+                                    Student ID
+                                </th>
+
+                                <th>
+                                    Pickup Location
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="morningTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- AFTERNOON -->
+
+                <div class="admin-section">
+
+                    <h2>
+                        Afternoon
+                    </h2>
+
+                    <h3 id="afternoonCount">
+                        Passengers: 0
+                    </h3>
+
+
+                    <table class="admin-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Time
+                                </th>
+
+                                <th>
+                                    Student ID
+                                </th>
+
+                                <th>
+                                    Pickup Location
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="afternoonTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- EVENING -->
+
+                <div class="admin-section">
+
+                    <h2>
+                        Evening
+                    </h2>
+
+                    <h3 id="eveningCount">
+                        Passengers: 0
+                    </h3>
+
+
+                    <table class="admin-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Time
+                                </th>
+
+                                <th>
+                                    Student ID
+                                </th>
+
+                                <th>
+                                    Pickup Location
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="eveningTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        if (
+            localStorage.getItem("adminLoggedIn") !== "true"
+        ) {
+
+            window.location.replace("/login.html");
+
+        }
+
+
+        const weekday =
+            document.getElementById("weekday");
+
+
+        const voteDate =
+            document.getElementById("voteDate");
+
+
+        weekday.addEventListener(
+            "change",
+            function() {
+
+                calculateDate();
+
+            }
+        );
+
+
+        function calculateDate() {
+
+            if (!weekday.value) {
+
+                voteDate.value = "";
+
+                return;
+
+            }
+
+
+            const days = {
+
+                Sunday: 0,
+                Monday: 1,
+                Tuesday: 2,
+                Wednesday: 3,
+                Thursday: 4,
+                Friday: 5,
+                Saturday: 6
+
+            };
+
+
+            const today = new Date();
+
+            today.setHours(
+                0,
+                0,
+                0,
+                0
+            );
+
+
+            const targetDay =
+                days[weekday.value];
+
+
+            const currentDay =
+                today.getDay();
+
+
+            let difference =
+                targetDay - currentDay;
+
+
+            if (difference < 0) {
+
+                difference += 7;
+
+            }
+
+
+            const selectedDate =
+                new Date(today);
+
+
+            selectedDate.setDate(
+                today.getDate() + difference
+            );
+
+
+            const year =
+                selectedDate.getFullYear();
+
+
+            const month =
+                String(
+                    selectedDate.getMonth() + 1
+                ).padStart(2, "0");
+
+
+            const day =
+                String(
+                    selectedDate.getDate()
+                ).padStart(2, "0");
+
+
+            voteDate.value =
+                year + "-" +
+                month + "-" +
+                day;
+
+        }
+
+
+        function showStudents() {
+
+            document.getElementById(
+                "studentsSection"
+            ).style.display = "block";
+
+
+            document.getElementById(
+                "votesSection"
+            ).style.display = "none";
+
+
+            loadUsers();
+
+        }
+
+
+        function showVotes() {
+
+            document.getElementById(
+                "studentsSection"
+            ).style.display = "none";
+
+
+            document.getElementById(
+                "votesSection"
+            ).style.display = "block";
+
+
+            document.getElementById(
+                "selectedDate"
+            ).textContent =
+                "Select a day to view the schedule.";
+
+        }
+
+
+        async function loadUsers() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/admin/users"
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Could not load users"
+                    );
+
+                }
+
+
+                const users =
+                    await response.json();
+
+
+                document.getElementById(
+                    "totalUsers"
+                ).textContent =
+                    "Total Students: " +
+                    users.length;
+
+
+                const table =
+                    document.getElementById(
+                        "usersTable"
+                    );
+
+
+                table.innerHTML = "";
+
+
+                users.forEach(
+                    function(user) {
+
+                        const row =
+                            document.createElement(
+                                "tr"
+                            );
+
+
+                        row.innerHTML =
+                            "<td>" +
+                            user.studentId +
+                            "</td>";
+
+
+                        table.appendChild(row);
+
+                    }
+                );
+
+            } catch (error) {
+
+                document.getElementById(
+                    "totalUsers"
+                ).textContent =
+                    "Could not load students.";
+
+                console.log(error);
+
+            }
+
+        }
+
+
+        async function loadVotes() {
+
+            const date =
+                voteDate.value;
+
+
+            if (!date) {
+
+                alert(
+                    "Please select a weekday first."
+                );
+
+                return;
+
+            }
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/api/admin/votes?date=" +
+                        encodeURIComponent(date)
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Could not load votes"
+                    );
+
+                }
+
+
+                const votes =
+                    await response.json();
+
+
+                document.getElementById(
+                    "selectedDate"
+                ).textContent =
+                    "Transport Schedule - " +
+                    weekday.value +
+                    " (" +
+                    date +
+                    ")";
+
+
+                document.getElementById(
+                    "totalVotes"
+                ).textContent =
+                    "Total Passengers: " +
+                    votes.length;
+
+
+                displaySchedule(votes);
+
+            } catch (error) {
+
+                document.getElementById(
+                    "totalVotes"
+                ).textContent =
+                    "Could not load schedule.";
+
+                console.log(error);
+
+            }
+
+        }
+
+
+        function displaySchedule(votes) {
+
+            const morningTable =
+                document.getElementById(
+                    "morningTable"
+                );
+
+
+            const afternoonTable =
+                document.getElementById(
+                    "afternoonTable"
+                );
+
+
+            const eveningTable =
+                document.getElementById(
+                    "eveningTable"
+                );
+
+
+            morningTable.innerHTML = "";
+
+            afternoonTable.innerHTML = "";
+
+            eveningTable.innerHTML = "";
+
+
+            let morningCount = 0;
+
+            let afternoonCount = 0;
+
+            let eveningCount = 0;
+
+
+            votes.sort(
+                function(a, b) {
+
+                    return a.time.localeCompare(
+                        b.time
+                    );
+
+                }
+            );
+
+
+            votes.forEach(
+                function(vote) {
+
+                    const row =
+                        document.createElement(
+                            "tr"
+                        );
+
+
+                    row.innerHTML =
+                        "<td>" +
+                        (vote.time || "") +
+                        "</td>" +
+
+                        "<td>" +
+                        (vote.studentId || "") +
+                        "</td>" +
+
+                        "<td>" +
+                        (vote.pickupLocation || "") +
+                        "</td>";
+
+
+                    if (
+                        vote.period === "Morning"
+                    ) {
+
+                        morningTable.appendChild(row);
+
+                        morningCount++;
+
+                    }
+
+
+                    if (
+                        vote.period === "Afternoon"
+                    ) {
+
+                        afternoonTable.appendChild(row);
+
+                        afternoonCount++;
+
+                    }
+
+
+                    if (
+                        vote.period === "Evening"
+                    ) {
+
+                        eveningTable.appendChild(row);
+
+                        eveningCount++;
+
+                    }
+
+                }
+            );
+
+
+            document.getElementById(
+                "morningCount"
+            ).textContent =
+                "Passengers: " +
+                morningCount;
+
+
+            document.getElementById(
+                "afternoonCount"
+            ).textContent =
+                "Passengers: " +
+                afternoonCount;
+
+
+            document.getElementById(
+                "eveningCount"
+            ).textContent =
+                "Passengers: " +
+                eveningCount;
+
+
+            if (morningCount === 0) {
+
+                morningTable.innerHTML =
+                    "<tr>" +
+                    "<td colspan='3'>" +
+                    "No morning passengers." +
+                    "</td>" +
+                    "</tr>";
+
+            }
+
+
+            if (afternoonCount === 0) {
+
+                afternoonTable.innerHTML =
+                    "<tr>" +
+                    "<td colspan='3'>" +
+                    "No afternoon passengers." +
+                    "</td>" +
+                    "</tr>";
+
+            }
+
+
+            if (eveningCount === 0) {
+
+                eveningTable.innerHTML =
+                    "<tr>" +
+                    "<td colspan='3'>" +
+                    "No evening passengers." +
+                    "</td>" +
+                    "</tr>";
+
+            }
+
+        }
+
+
+        function logout() {
+
+            localStorage.removeItem(
+                "adminLoggedIn"
+            );
+
+            localStorage.removeItem(
+                "userType"
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

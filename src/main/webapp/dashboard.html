@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard - Residence Voting</title>
+
+<link rel="stylesheet"
+      href="/style.css">
+```
+
+</head>
+
+<body>
+
+```
+<nav class="navbar">
+
+    <div class="logo">
+
+        <img src="/icons/logo-512.png"
+             alt="Residence Voting Logo">
+
+        <span>Residence Voting</span>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/dashboard.html">
+            Dashboard
+        </a>
+
+        <a href="/vote.html">
+            Vote
+        </a>
+
+        <a href="/results.html">
+            Results
+        </a>
+
+        <a href="/index.html"
+           onclick="logout()">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Residence Voting Dashboard
+        </h1>
+
+        <p>
+            Welcome to your residence voting dashboard.
+        </p>
+
+        <p>
+            Select an option below to continue.
+        </p>
+
+
+        <div class="results-box">
+
+            <h2>
+                Voting
+            </h2>
+
+
+            <div class="dashboard-buttons">
+
+                <a href="/vote.html"
+                   class="dashboard-button">
+
+                    Cast Your Vote
+
+                </a>
+
+
+                <a href="/results.html"
+                   class="dashboard-button">
+
+                    View Results
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+    if (
+        localStorage.getItem("userType") !== "tenant" ||
+        !localStorage.getItem("studentId")
+    ) {
+
+        window.location.replace("/login.html");
+
+    }
+
+
+    function logout() {
+
+        localStorage.removeItem("studentId");
+
+        localStorage.removeItem("userType");
+
+    }
+
+</script>
+```
+
+</body>
+
+</html>
