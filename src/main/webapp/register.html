@@ -1,135 +1,231 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-
-<meta charset="UTF-8">
-
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
-<title>Register - Residence Voting</title>
-
-<link rel="stylesheet"
-      href="/style.css">
-
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Residence Voting</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
 
-
 <nav class="navbar">
-
     <div class="logo">
-
-        <img src="/icons/logo-512.png"
-             alt="Residence Voting Logo">
-
+        <img src="/icons/logo-512.png" alt="Residence Voting Logo">
         <span>Residence Voting</span>
-
     </div>
 
     <div class="nav-links">
-
         <a href="/index.html">
-
-            <img src="/icons/home-192.png"
-                 alt="Home">
-
+            <img src="/icons/home-192.png" alt="Home">
             Home
-
         </a>
-
-        <a href="/register.html">
-            Register
-        </a>
-
-        <a href="/login.html">
-            Login
-        </a>
-
+        <a href="/register.html">Register</a>
+        <a href="/login.html">Login</a>
     </div>
-
 </nav>
 
-
 <section class="form-section">
-
     <div class="form-container">
+        <h1>Create Your Account</h1>
+        <p>Choose your role to continue.</p>
 
-        <h1>
-            Create Your Account
-        </h1>
+        <form id="registerForm">
+            <label for="role">Register As</label>
+            <select id="role" name="role" required>
+                <option value="">Select your role</option>
+                <option value="student">Student</option>
+                <option value="driver">Driver</option>
+                <option value="admin">Admin</option>
+            </select>
 
-        <p>
-            Register to participate in residence voting.
-        </p>
+            <div id="roleMessage"
+                 role="status"
+                 aria-live="polite"
+                 style="display:none; margin:15px 0;">
+            </div>
 
+            <div id="studentFields" style="display:none;">
+                <label for="studentId">Student ID</label>
+                <input
+                    type="text"
+                    id="studentId"
+                    name="studentId"
+                    placeholder="Enter your student ID"
+                    autocomplete="username"
+                    required>
 
-        <form action="/api/register"
-              method="post">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Create a password (at least 12 characters)"
+                    minlength="12"
+                    autocomplete="new-password"
+                    required>
 
-            <label for="studentId">
-                Student ID
-            </label>
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Confirm your password"
+                    minlength="12"
+                    autocomplete="new-password"
+                    required>
 
-            <input type="text"
-                   id="studentId"
-                   name="studentId"
-                   placeholder="Enter your student ID"
-                   required>
-
-
-            <label for="password">
-                Password
-            </label>
-
-            <input type="password"
-                   id="password"
-                   name="password"
-                   placeholder="Enter your password"
-                   required>
-
-
-            <label for="confirmPassword">
-                Confirm Password
-            </label>
-
-            <input type="password"
-                   id="confirmPassword"
-                   name="confirmPassword"
-                   placeholder="Confirm your password"
-                   required>
-
-
-            <button type="submit"
+                <button
+                    type="submit"
+                    id="registerButton"
                     class="btn btn-primary">
+                    Register as Student
+                </button>
+            </div>
 
-                Register
-
-            </button>
-
+            <p id="registerMessage"
+               role="status"
+               aria-live="polite"></p>
         </form>
 
-
         <p class="form-link">
-
             Already have an account?
-
-            <a href="/login.html">
-                Login here
-            </a>
-
+            <a href="/login.html">Login here</a>
         </p>
 
+        <p class="form-link">
+            Are you an existing admin?
+            <a href="/admin-login.html">Admin Login</a>
+        </p>
     </div>
-
 </section>
 
+<script>
+    const role = document.getElementById("role");
+    const studentFields = document.getElementById("studentFields");
+    const roleMessage = document.getElementById("roleMessage");
+    const registerForm = document.getElementById("registerForm");
+    const registerButton = document.getElementById("registerButton");
+    const studentId = document.getElementById("studentId");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const registerMessage = document.getElementById("registerMessage");
+
+    function updateRoleForm() {
+        const selectedRole = role.value;
+
+        roleMessage.style.display = "none";
+        roleMessage.textContent = "";
+        registerMessage.textContent = "";
+
+        if (selectedRole === "student") {
+            studentFields.style.display = "block";
+
+            studentId.required = true;
+            password.required = true;
+            confirmPassword.required = true;
+
+            registerButton.disabled = false;
+            registerButton.textContent = "Register as Student";
+            return;
+        }
+
+        studentFields.style.display = "none";
+
+        studentId.required = false;
+        password.required = false;
+        confirmPassword.required = false;
+
+        registerButton.disabled = true;
+
+        if (selectedRole === "driver") {
+            roleMessage.textContent =
+                "Driver accounts must be created by an administrator.";
+            roleMessage.style.display = "block";
+        } else if (selectedRole === "admin") {
+            roleMessage.textContent =
+                "Admin accounts cannot be created through public registration.";
+            roleMessage.style.display = "block";
+        }
+    }
+
+    role.addEventListener("change", updateRoleForm);
+
+    registerForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (role.value !== "student") {
+            registerMessage.textContent =
+                "Only student accounts can register on this page.";
+            return;
+        }
+
+        if (password.value !== confirmPassword.value) {
+            registerMessage.textContent = "The passwords do not match.";
+            confirmPassword.focus();
+            return;
+        }
+
+        if (password.value.length < 12) {
+            registerMessage.textContent =
+                "Your password must contain at least 12 characters.";
+            password.focus();
+            return;
+        }
+
+        registerButton.disabled = true;
+        registerButton.textContent = "Registering...";
+        registerMessage.textContent = "";
+
+        try {
+            const formData = new URLSearchParams({
+                studentId: studentId.value.trim(),
+                password: password.value,
+                confirmPassword: confirmPassword.value,
+                role: "student"
+            });
+
+            const response = await fetch("/api/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: formData
+            });
+
+            const message = (await response.text()).trim();
+
+            if (response.ok &&
+                message.includes("Registration successful")) {
+
+                registerMessage.textContent =
+                    "Registration successful! Redirecting to Home...";
+
+                registerButton.textContent = "Registration Complete";
+
+                // Navigate to the home page after successful registration.
+                window.location.replace("/index.html");
+                return;
+            }
+
+            registerMessage.textContent =
+                message || "Registration failed. Please try again.";
+
+        } catch (error) {
+            registerMessage.textContent =
+                "Could not connect to the server. Please try again.";
+        } finally {
+            // Do not re-enable the button while the successful redirect is running.
+            if (!registerMessage.textContent.includes(
+                "Registration successful")) {
+                registerButton.disabled = false;
+                registerButton.textContent = "Register as Student";
+            }
+        }
+    });
+
+    updateRoleForm();
+</script>
 
 </body>
-
 </html>
