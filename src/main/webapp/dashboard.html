@@ -1,137 +1,251 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Residence Voting</title>
+    <link rel="stylesheet" href="/style.css">
 
-```
-<meta charset="UTF-8">
+    <style>
+        /* Reduce the space above the dashboard cards */
+        .hero {
+            min-height: auto;
+            padding: 25px 20px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            text-align: center;
+        }
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+        .hero-content {
+            max-width: 700px;
+        }
 
-<title>Dashboard - Residence Voting</title>
+        .hero-content h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
 
-<link rel="stylesheet"
-      href="/style.css">
-```
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 5px;
+        }
 
+        .dashboard-content {
+            width: min(100% - 32px, 1000px);
+            margin: 0 auto;
+            padding-top: 0;
+            padding-bottom: 40px;
+        }
+
+        .section-heading {
+            margin: 10px 0 12px;
+            text-align: center;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #1f2937;
+            text-decoration: none;
+            text-align: left;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.10);
+        }
+
+        .feature-icon {
+            font-size: 28px;
+        }
+
+        .feature-card h3 {
+            margin: 0;
+            color: #172b4d;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .feature-link {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        @media (max-width: 700px) {
+            .hero {
+                padding: 20px 15px 8px;
+            }
+
+            .hero-content h1 {
+                font-size: 30px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .dashboard-content {
+                width: calc(100% - 24px);
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin-top: 14px;
+            }
+
+            .feature-card {
+                padding: 16px;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-```
 <nav class="navbar">
-
     <div class="logo">
-
-        <img src="/icons/logo-512.png"
-             alt="Residence Voting Logo">
-
+        <img src="/icons/logo-512.png" alt="Residence Voting Logo">
         <span>Residence Voting</span>
-
     </div>
-
 
     <div class="nav-links">
-
-        <a href="/dashboard.html">
-            Dashboard
-        </a>
-
-        <a href="/vote.html">
-            Vote
-        </a>
-
-        <a href="/results.html">
-            Results
-        </a>
-
-        <a href="/index.html"
-           onclick="logout()">
-
-            Logout
-
-        </a>
-
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/vote.html">Vote</a>
+        <a href="/results.html">Results</a>
+        <a href="/index.html" onclick="logout(event)">Logout</a>
     </div>
-
 </nav>
 
-
 <section class="hero">
-
     <div class="hero-content">
+        <h1>Residence Voting Dashboard</h1>
+        <p>Welcome to your residence voting dashboard.</p>
+        <p>Select an option below to continue.</p>
+    </div>
+</section>
 
-        <h1>
-            Residence Voting Dashboard
-        </h1>
+<main class="dashboard-content">
 
-        <p>
-            Welcome to your residence voting dashboard.
-        </p>
+    <h2 class="section-heading">Voting</h2>
 
-        <p>
-            Select an option below to continue.
-        </p>
+    <div class="results-box">
+        <div class="dashboard-buttons">
+            <a href="/vote.html" class="dashboard-button">
+                Cast Your Vote
+            </a>
 
-
-        <div class="results-box">
-
-            <h2>
-                Voting
-            </h2>
-
-
-            <div class="dashboard-buttons">
-
-                <a href="/vote.html"
-                   class="dashboard-button">
-
-                    Cast Your Vote
-
-                </a>
-
-
-                <a href="/results.html"
-                   class="dashboard-button">
-
-                    View Results
-
-                </a>
-
-            </div>
-
+            <a href="/results.html" class="dashboard-button">
+                View Results
+            </a>
         </div>
+    </div>
+
+    <h2 class="section-heading">Residence Services</h2>
+
+    <div class="feature-grid">
+
+        <a href="/announcements.html" class="feature-card">
+            <span class="feature-icon" aria-hidden="true">📢</span>
+            <h3>Announcements</h3>
+            <p>Read important residence notices and updates.</p>
+            <span class="feature-link">View announcements →</span>
+        </a>
+
+        <a href="/profile.html" class="feature-card">
+            <span class="feature-icon" aria-hidden="true">👤</span>
+            <h3>My Profile</h3>
+            <p>View your student account information.</p>
+            <span class="feature-link">View profile →</span>
+        </a>
+
+        <a href="/voting-history.html" class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🗳️</span>
+            <h3>My Voting History</h3>
+            <p>Review your previous transport votes.</p>
+            <span class="feature-link">View history →</span>
+        </a>
+
+        <a href="/notifications.html" class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🔔</span>
+            <h3>Notifications</h3>
+            <p>Check updates and important messages.</p>
+            <span class="feature-link">View notifications →</span>
+        </a>
+
+        <a href="/complaints.html" class="feature-card">
+            <span class="feature-icon" aria-hidden="true">💬</span>
+            <h3>Complaints &amp; Support</h3>
+            <p>Submit a complaint or request assistance.</p>
+            <span class="feature-link">Get support →</span>
+        </a>
+
+        <a href="/residence-information.html" class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🏢</span>
+            <h3>Residence Information</h3>
+            <p>Find residence information and contact details.</p>
+            <span class="feature-link">View information →</span>
+        </a>
 
     </div>
 
-</section>
-
+</main>
 
 <script>
-
+    // Check that a student is logged in on this browser.
     if (
         localStorage.getItem("userType") !== "tenant" ||
         !localStorage.getItem("studentId")
     ) {
-
         window.location.replace("/login.html");
-
     }
 
+    // Log out from the server and clear local login information.
+    async function logout(event) {
+        event.preventDefault();
 
-    function logout() {
+        try {
+            const response = await fetch("/api/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
 
-        localStorage.removeItem("studentId");
+            if (!response.ok) {
+                alert("Logout failed. Please try again.");
+                return;
+            }
 
-        localStorage.removeItem("userType");
+            localStorage.removeItem("studentId");
+            localStorage.removeItem("userType");
 
+            window.location.replace("/index.html");
+
+        } catch (error) {
+            alert("Could not contact the server. Please try again.");
+        }
     }
-
 </script>
-```
 
 </body>
-
 </html>

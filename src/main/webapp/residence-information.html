@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1f2937">
+    <title>Residence Information | Schedule</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1f2937;
+        }
+
+        header {
+            background: #1f2937;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
+        header p {
+            margin: 0;
+            color: #d1d5db;
+        }
+
+        main {
+            width: min(900px, 92%);
+            margin: 28px auto;
+        }
+
+        .intro, .info-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .info-card h2 {
+            margin-top: 0;
+            color: #1f2937;
+        }
+
+        .info-card p {
+            line-height: 1.7;
+            margin-bottom: 0;
+            color: #4b5563;
+        }
+
+        .notice {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 14px;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .primary {
+            background: #1f2937;
+            color: white;
+        }
+
+        .secondary {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                width: 94%;
+                margin-top: 18px;
+            }
+
+            .intro, .info-card {
+                padding: 18px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Residence Information</h1>
+        <p>Schedule — Student Residence Portal</p>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Welcome</h2>
+            <p>
+                Use this page to find important information about your
+                student residence, transport arrangements, and support.
+            </p>
+        </section>
+
+        <section class="info-card">
+            <h2>Residence Details</h2>
+            <p>
+                Your residence name, address, contact details, and other
+                accommodation information should be confirmed with your
+                residence management.
+            </p>
+        </section>
+
+        <section class="info-card">
+            <h2>Transport Information</h2>
+            <p>
+                Check the Schedule voting page and official residence
+                announcements for available transport dates, pickup
+                locations, and departure times.
+            </p>
+        </section>
+
+        <section class="info-card">
+            <h2>Residence Rules and Safety</h2>
+            <p>
+                Follow the residence rules, keep your access details
+                private, respect other residents, and report safety
+                concerns to residence management.
+            </p>
+        </section>
+
+        <section class="info-card">
+            <h2>Need Assistance?</h2>
+            <p>
+                For maintenance, cleaning, transport, noise, or safety
+                concerns, use the Complaints &amp; Support section on your
+                student dashboard.
+            </p>
+        </section>
+
+        <div class="notice">
+            <strong>Important:</strong> The information above is general.
+            Confirm residence-specific details and changes with your
+            residence management or official announcements.
+        </div>
+
+        <div class="actions">
+            <a class="btn primary" href="/dashboard.html">
+                Back to Student Dashboard
+            </a>
+
+            <a class="btn secondary" href="/announcements.html">
+                View Announcements
+            </a>
+
+            <a class="btn secondary" href="/complaints.html">
+                Complaints &amp; Support
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 Schedule Residence Voting System
+    </footer>
+</body>
+</html>

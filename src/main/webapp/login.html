@@ -1,360 +1,416 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-```
-<meta charset="UTF-8">
+    <title>Login - Residence Voting</title>
+    <link rel="stylesheet" href="/style.css">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f4f6f8;
+            font-family: Arial, sans-serif;
+        }
 
-<title>Login - Residence Voting</title>
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 6%;
+            background: #172554;
+            color: white;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
 
-<link rel="stylesheet"
-      href="/style.css">
-```
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 19px;
+            font-weight: bold;
+        }
 
+        .logo img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: #93c5fd;
+        }
+
+        .nav-links img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .hero {
+            min-height: calc(100vh - 66px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 16px;
+            box-sizing: border-box;
+        }
+
+        .hero-content {
+            width: 100%;
+            max-width: 430px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            color: #172554;
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .hero-content > p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .results-box {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 30px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 24px rgba(15, 23, 42, 0.09);
+            text-align: left;
+        }
+
+        .results-box h2 {
+            margin: 0 0 22px;
+            color: #172554;
+            text-align: center;
+        }
+
+        .results-box label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #334155;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .results-box input,
+        .results-box select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            margin-bottom: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            font-size: 15px;
+        }
+
+        .results-box input:focus,
+        .results-box select:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        .buttons {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .buttons .btn,
+        .buttons button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .buttons .btn:hover,
+        .buttons button:hover {
+            background: #1d4ed8;
+        }
+
+        .buttons button:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        #message {
+            text-align: center;
+            color: #b91c1c;
+            overflow-wrap: anywhere;
+        }
+
+        #registerMessage {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 22px;
+        }
+
+        #registerMessage a {
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        #registerMessage a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 12px 16px;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .results-box {
+                padding: 23px 18px;
+            }
+
+            .hero-content h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-```
-<nav class="navbar">
-
-    <div class="logo">
-
-        <img src="/icons/logo-512.png"
-             alt="Residence Voting Logo">
-
-        <span>Residence Voting</span>
-
-    </div>
-
-
-    <div class="nav-links">
-
-        <a href="/index.html">
-
-            <img src="/icons/home-192.png"
-                 alt="Home">
-
-            Home
-
-        </a>
-
-        <a href="/register.html">
-            Register
-        </a>
-
-    </div>
-
-</nav>
-
-
-<section class="hero">
-
-    <div class="hero-content">
-
-        <h1>
-            Residence Voting Login
-        </h1>
-
-        <p>
-            Choose how you want to login.
-        </p>
-
-
-        <div class="results-box">
-
-            <h2>
-                Login As
-            </h2>
-
-
-            <select id="userType">
-
-                <option value="">
-                    Select account type
-                </option>
-
-                <option value="tenant">
-                    Tenant
-                </option>
-
-                <option value="admin">
-                    Admin / Driver
-                </option>
-
-            </select>
-
-
-            <br>
-            <br>
-
-
-            <form id="loginForm">
-
-                <input
-                    type="text"
-                    id="username"
-                    placeholder="Student ID"
-                    required
-                >
-
-
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Password"
-                    required
-                >
-
-
-                <div class="buttons">
-
-                    <button
-                        type="submit"
-                        class="btn btn-primary">
-
-                        Login
-
-                    </button>
-
-                </div>
-
-            </form>
-
-
-            <p id="message"></p>
-
-
-            <p id="registerMessage">
-
-                Don't have a tenant account?
-
-                <a href="/register.html">
-                    Register here
-                </a>
-
-            </p>
-
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/icons/logo-512.png"
+                 alt="Residence Voting Logo">
+            <span>Residence Voting</span>
         </div>
 
-    </div>
+        <div class="nav-links">
+            <a href="/index.html">
+                <img src="/icons/home-192.png" alt="">
+                Home
+            </a>
 
-</section>
+            <a href="/register.html">Register</a>
+        </div>
+    </nav>
 
+    <section class="hero">
+        <div class="hero-content">
 
-<script>
+            <h1>Welcome Back</h1>
+            <p>Sign in to your Residence Voting account.</p>
 
-    const userType =
-        document.getElementById("userType");
+            <div class="results-box">
+                <h2>Account Login</h2>
 
-    const username =
-        document.getElementById("username");
+                <form id="loginForm">
 
-    const registerMessage =
-        document.getElementById("registerMessage");
+                    <label for="userType">Account Type</label>
 
+                    <select id="userType" required>
+                        <option value="">Select account type</option>
+                        <option value="tenant">Student / Tenant</option>
+                        <option value="admin">Administrator</option>
+                        <option value="driver">Driver</option>
+                    </select>
 
-    userType.addEventListener(
-        "change",
-        function() {
+                    <label for="username" id="usernameLabel">
+                        Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your Student ID"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <div class="buttons">
+                        <button type="submit" class="btn btn-primary">
+                            Login
+                        </button>
+                    </div>
+
+                </form>
+
+                <p id="message" role="status" aria-live="polite"></p>
+
+                <p id="registerMessage">
+                    Don't have a student account?
+                    <a href="/register.html">Register here</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const userType = document.getElementById("userType");
+        const username = document.getElementById("username");
+        const usernameLabel = document.getElementById("usernameLabel");
+        const password = document.getElementById("password");
+        const message = document.getElementById("message");
+        const registerMessage = document.getElementById("registerMessage");
+        const loginForm = document.getElementById("loginForm");
+
+        userType.addEventListener("change", function () {
+            message.textContent = "";
 
             if (userType.value === "tenant") {
+                usernameLabel.textContent = "Student ID";
+                username.placeholder = "Enter your Student ID";
+                registerMessage.style.display = "block";
 
-                username.placeholder =
-                    "Student ID";
+            } else if (userType.value === "admin") {
+                usernameLabel.textContent = "Admin Username";
+                username.placeholder = "Enter your admin username";
+                registerMessage.style.display = "none";
 
-                registerMessage.style.display =
-                    "block";
+            } else if (userType.value === "driver") {
+                usernameLabel.textContent = "Driver ID";
+                username.placeholder = "Enter your Driver ID";
+                registerMessage.style.display = "none";
 
+            } else {
+                usernameLabel.textContent = "Username";
+                username.placeholder = "Enter your username";
+                registerMessage.style.display = "block";
+            }
+        });
+
+        loginForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const selectedType = userType.value;
+            const usernameValue = username.value.trim();
+            const passwordValue = password.value;
+
+            message.textContent = "";
+
+            if (!selectedType) {
+                message.textContent = "Please select an account type.";
+                return;
             }
 
-            if (userType.value === "admin") {
-
-                username.placeholder =
-                    "Admin Username";
-
-                registerMessage.style.display =
-                    "none";
-
+            if (selectedType === "driver") {
+                message.textContent =
+                    "Driver Login is not active yet. Secure driver accounts still need to be set up.";
+                return;
             }
 
-        }
-    );
+            const data = new URLSearchParams();
+            data.append("password", passwordValue);
 
+            let loginURL;
 
-    document
-        .getElementById("loginForm")
-        .addEventListener(
-            "submit",
-            async function(event) {
+            if (selectedType === "tenant") {
+                loginURL = "/api/login";
+                data.append("studentId", usernameValue);
 
-                event.preventDefault();
+            } else if (selectedType === "admin") {
+                loginURL = "/api/admin/login";
+                data.append("username", usernameValue);
+            }
 
+            const button = loginForm.querySelector("button[type='submit']");
+            button.disabled = true;
+            button.textContent = "Logging in...";
 
-                const selectedType =
-                    userType.value;
+            try {
+                const response = await fetch(loginURL, {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type":
+                            "application/x-www-form-urlencoded"
+                    },
+                    body: data
+                });
 
+                const result = await response.text();
 
-                const usernameValue =
-                    username.value;
-
-
-                const passwordValue =
-                    document
-                        .getElementById("password")
-                        .value;
-
-
-                const message =
-                    document
-                        .getElementById("message");
-
-
-                if (selectedType === "") {
-
-                    message.textContent =
-                        "Please select an account type.";
-
+                if (!response.ok) {
+                    message.textContent = result || "Login failed.";
                     return;
-
                 }
 
+                if (
+                    selectedType === "tenant" &&
+                    result.trim() === "Login successful"
+                ) {
+                    localStorage.setItem("studentId", usernameValue);
+                    localStorage.setItem("userType", "tenant");
 
-                const data =
-                    new URLSearchParams();
-
-
-                data.append(
-                    "password",
-                    passwordValue
-                );
-
-
-                let loginURL;
-
-
-                if (selectedType === "tenant") {
-
-                    loginURL =
-                        "/api/login";
-
-                    data.append(
-                        "studentId",
-                        usernameValue
-                    );
-
+                    window.location.replace("/dashboard.html");
+                    return;
                 }
 
+                if (
+                    selectedType === "admin" &&
+                    result.trim() === "Admin login successful"
+                ) {
+                    localStorage.setItem("adminLoggedIn", "true");
+                    localStorage.setItem("userType", "admin");
 
-                if (selectedType === "admin") {
-
-                    loginURL =
-                        "/api/admin/login";
-
-                    data.append(
-                        "username",
-                        usernameValue
-                    );
-
+                    window.location.replace("/admin-dashboard.html");
+                    return;
                 }
 
+                message.textContent = result || "Login failed.";
 
-                try {
+            } catch (error) {
+                message.textContent =
+                    "Could not connect to the server. Please try again.";
 
-                    const response =
-                        await fetch(
-                            loginURL,
-                            {
-                                method: "POST",
-
-                                headers: {
-                                    "Content-Type":
-                                        "application/x-www-form-urlencoded"
-                                },
-
-                                body: data
-                            }
-                        );
-
-
-                    const result =
-                        await response.text();
-
-
-                    if (
-                        selectedType === "tenant" &&
-                        result.trim() ===
-                        "Login successful"
-                    ) {
-
-                        localStorage.setItem(
-                            "studentId",
-                            usernameValue
-                        );
-
-                        localStorage.setItem(
-                            "userType",
-                            "tenant"
-                        );
-
-
-                        window.location.replace(
-                            "/dashboard.html"
-                        );
-
-                        return;
-
-                    }
-
-
-                    if (
-                        selectedType === "admin" &&
-                        result.trim() ===
-                        "Admin login successful"
-                    ) {
-
-                        localStorage.setItem(
-                            "adminLoggedIn",
-                            "true"
-                        );
-
-                        localStorage.setItem(
-                            "userType",
-                            "admin"
-                        );
-
-
-                        window.location.replace(
-                            "/admin-dashboard.html"
-                        );
-
-                        return;
-
-                    }
-
-
-                    message.textContent =
-                        result;
-
-
-                } catch (error) {
-
-                    message.textContent =
-                        "Could not connect to the server.";
-
-                }
-
+            } finally {
+                button.disabled = false;
+                button.textContent = "Login";
             }
-        );
-
-</script>
-```
+        });
+    </script>
 
 </body>
-
 </html>

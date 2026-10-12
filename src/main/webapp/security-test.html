@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vote Security Test</title>
+</head>
+<body>
+    <h2>Driver Voting Permission Test</h2>
+    <button onclick="testDriverVote()">Test Driver Cannot Vote</button>
+    <pre id="result">Ready to test.</pre>
+
+    <script>
+        async function testDriverVote() {
+            const vote = {
+                studentId: "SECURITY-TEST-STUDENT",
+                voteDate: "2026-10-12",
+                weekday: "Monday",
+                period: "Morning",
+                time: "07:30",
+                pickupLocation: "Security Test Location"
+            };
+
+            try {
+                const response = await fetch("/api/vote", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(vote)
+                });
+
+                const message = await response.text();
+                document.getElementById("result").textContent =
+                    "HTTP Status: " + response.status + "\n" + message;
+            } catch (error) {
+                document.getElementById("result").textContent =
+                    "Test error: " + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

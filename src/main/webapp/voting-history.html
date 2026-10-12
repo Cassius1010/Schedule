@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Voting History - Residence Voting</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        .history-container {
+            width: min(100% - 32px, 1000px);
+            margin: 35px auto;
+        }
+
+        .history-panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .history-table th {
+            background: #f3f4f6;
+        }
+
+        .history-message {
+            margin: 16px 0;
+            color: #475569;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img src="/icons/logo-512.png" alt="Residence Voting Logo">
+        <span>Residence Voting</span>
+    </div>
+
+    <div class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/vote.html">Vote</a>
+        <a href="/index.html" onclick="logout(event)">Logout</a>
+    </div>
+</nav>
+
+<main class="history-container">
+    <h1>My Voting History</h1>
+    <p>Review the transport votes submitted through your account.</p>
+
+    <section class="history-panel">
+        <h2>Previous Votes</h2>
+        <p id="historyMessage" class="history-message" aria-live="polite">
+            Loading your voting history...
+        </p>
+
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Weekday</th>
+                    <th>Period</th>
+                    <th>Time</th>
+                    <th>Pickup Location</th>
+                </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+        </table>
+
+        <a class="back-link" href="/dashboard.html">← Back to Dashboard</a>
+    </section>
+</main>
+
+<script>
+    if (
+        localStorage.getItem("userType") !== "tenant" ||
+        !localStorage.getItem("studentId")
+    ) {
+        window.location.replace("/login.html");
+    }
+
+    async function loadVotingHistory() {
+        const message = document.getElementById("historyMessage");
+        const body = document.getElementById("historyBody");
+
+        try {
+            const response = await fetch("/api/voting-history", {
+                method: "GET",
+                credentials: "same-origin"
+            });
+
+            if (response.status === 401) {
+                message.textContent =
+                    "Your login session has expired. Please log in again.";
+                return;
+            }
+
+            if (!response.ok) {
+                message.textContent =
+                    "Could not load your voting history. Please try again.";
+                return;
+            }
+
+            const votes = await response.json();
+            body.replaceChildren();
+
+            if (!Array.isArray(votes) || votes.length === 0) {
+                message.textContent = "You have not submitted any votes yet.";
+                return;
+            }
+
+            message.textContent = "Your voting history is shown below.";
+
+            votes.forEach(function(vote) {
+                const row = document.createElement("tr");
+
+                [
+                    vote.voteDate,
+                    vote.weekday,
+                    vote.period,
+                    vote.time,
+                    vote.pickupLocation
+                ].forEach(function(value) {
+                    const cell = document.createElement("td");
+                    cell.textContent = value || "—";
+                    row.appendChild(cell);
+                });
+
+                body.appendChild(row);
+            });
+
+        } catch (error) {
+            message.textContent =
+                "Could not connect to the server. Please try again.";
+        }
+    }
+
+    async function logout(event) {
+        event.preventDefault();
+
+        try {
+            const response = await fetch("/api/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+
+            if (!response.ok) {
+                alert("Logout failed. Please try again.");
+                return;
+            }
+
+            localStorage.removeItem("studentId");
+            localStorage.removeItem("userType");
+            window.location.replace("/index.html");
+
+        } catch (error) {
+            alert("Could not contact the server. Please try again.");
+        }
+    }
+
+    loadVotingHistory();
+</script>
+
+</body>
+</html>

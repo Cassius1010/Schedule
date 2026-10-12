@@ -1,6 +1,7 @@
 
 package manyopa;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,30 +19,46 @@ import java.util.Locale;
 public class VoteController {
 
     @GetMapping("/api/vote")
-    public String testVote() {
+    public String testVote(HttpSession session) {
+        if (session.getAttribute("studentId") == null) {
+            return "Please log in first";
+        }
+
         return "VoteController is working";
     }
 
     @PostMapping("/api/vote")
-    public String vote(@RequestBody VoteRequest request) {
+    public String vote(
+            @RequestBody VoteRequest request,
+            HttpSession session) {
 
+        Object loggedInStudent = session.getAttribute("studentId");
+
+        if (loggedInStudent == null) {
+            return "Please log in first";
+        }
+
+        String studentId = loggedInStudent.toString();
+       
         try {
+            if (request == null
+                    || request.voteDate() == null
+                    || request.weekday() == null
+                    || request.period() == null
+                    || request.time() == null
+                    || request.pickupLocation() == null) {
+                return "Missing voting information";
+            }
 
             LocalDate selectedDate =
                     LocalDate.parse(request.voteDate());
 
-            DayOfWeek selectedDay =
-                    selectedDate.getDayOfWeek();
+            DayOfWeek selectedDay = selectedDate.getDayOfWeek();
 
-            String actualWeekday =
-                    selectedDay.getDisplayName(
-                            TextStyle.FULL,
-                            Locale.ENGLISH
-                    );
+            String actualWeekday = selectedDay.getDisplayName(
+                    TextStyle.FULL, Locale.ENGLISH);
 
-            if (!actualWeekday.equalsIgnoreCase(
-                    request.weekday())) {
-
+            if (!actualWeekday.equalsIgnoreCase(request.weekday())) {
                 return "Invalid weekday and date";
             }
 
@@ -49,65 +66,15 @@ public class VoteController {
                 return "Invalid period";
             }
 
-            if (!validTime(
-                    request.period(),
-                    request.time())) {
-
+            if (!validTime(request.period(), request.time())) {
                 return "Invalid time";
             }
 
-            if (request.pickupLocation() == null ||
-                request.pickupLocation().trim().isEmpty()) {
-
+            if (request.pickupLocation().trim().isEmpty()) {
                 return "Please enter a pickup location";
             }
 
-            String duplicateSql =
-                    """
-                    SELECT COUNT(*)
-                    FROM votes
-                    WHERE student_id = ?
-                    AND vote_date = ?
-                    AND period = ?
-                    AND time = ?
-                    """;
-
-            try (Connection connection = Database.connect();
-                 PreparedStatement duplicateStatement =
-                         connection.prepareStatement(duplicateSql)) {
-
-                duplicateStatement.setString(
-                        1,
-                        request.studentId()
-                );
-
-                duplicateStatement.setString(
-                        2,
-                        request.voteDate()
-                );
-
-                duplicateStatement.setString(
-                        3,
-                        request.period()
-                );
-
-                duplicateStatement.setString(
-                        4,
-                        request.time()
-                );
-
-                ResultSet result =
-                        duplicateStatement.executeQuery();
-
-                if (result.next() &&
-                    result.getInt(1) > 0) {
-
-                    return "You have already voted for this date and time";
-                }
-            }
-
-            String sql =
-                    """
+            String sql = """
                     INSERT INTO votes
                     (student_id, vote_date, weekday, period, time, pickup_location)
                     VALUES (?, ?, ?, ?, ?, ?)
@@ -117,98 +84,58 @@ public class VoteController {
                  PreparedStatement statement =
                          connection.prepareStatement(sql)) {
 
+                statement.setString(1, studentId);
+                statement.setString(2, request.voteDate());
+                statement.setString(3, actualWeekday);
+                statement.setString(4, request.period());
+                statement.setString(5, request.time());
                 statement.setString(
-                        1,
-                        request.studentId()
-                );
-
-                statement.setString(
-                        2,
-                        request.voteDate()
-                );
-
-                statement.setString(
-                        3,
-                        request.weekday()
-                );
-
-                statement.setString(
-                        4,
-                        request.period()
-                );
-
-                statement.setString(
-                        5,
-                        request.time()
-                );
-
-                statement.setString(
-                        6,
-                        request.pickupLocation().trim()
-                );
+                        6, request.pickupLocation().trim());
 
                 statement.executeUpdate();
 
-                System.out.println(
-                        "VOTE SAVED: "
-                        + request.studentId()
-                        + " | "
-                        + request.voteDate()
-                        + " | "
-                        + request.weekday()
-                        + " | "
-                        + request.period()
-                        + " | "
-                        + request.time()
-                        + " | "
-                        + request.pickupLocation()
-                );
-
                 return "Vote submitted successfully";
+
+            } catch (java.sql.SQLException e) {
+                if (e.getMessage() != null
+                        && e.getMessage().toLowerCase(Locale.ROOT)
+                                .contains("unique")) {
+                    return "You have already voted for this date and time";
+                }
+
+                System.err.println("Vote database error: " + e.getMessage());
+                return "Vote failed";
             }
 
         } catch (Exception e) {
-
-            System.out.println(
-                    "VOTE ERROR: "
-                    + e.getMessage()
-            );
-
-            return "Vote failed: "
-                    + e.getMessage();
+            System.err.println("Vote error: " + e.getMessage());
+            return "Invalid voting information";
         }
     }
 
     private boolean validPeriod(String period) {
-
-        return period.equals("Morning")
-                || period.equals("Afternoon")
-                || period.equals("Evening");
+        return "Morning".equals(period)
+                || "Afternoon".equals(period)
+                || "Evening".equals(period);
     }
 
-    private boolean validTime(
-            String period,
-            String time) {
-
-        if (period.equals("Morning")) {
-
-            return time.equals("07:30")
-                    || time.equals("08:30")
-                    || time.equals("09:30");
+    private boolean validTime(String period, String time) {
+        if ("Morning".equals(period)) {
+            return "07:30".equals(time)
+                    || "08:30".equals(time)
+                    || "09:30".equals(time);
         }
 
-        if (period.equals("Afternoon")) {
-
-            return time.equals("13:30")
-                    || time.equals("14:30")
-                    || time.equals("15:30");
+        if ("Afternoon".equals(period)) {
+            return "13:30".equals(time)
+                    || "14:30".equals(time)
+                    || "15:30".equals(time);
         }
 
-        if (period.equals("Evening")) {
-
-            return time.equals("17:30")
-                    || time.equals("18:30")
-                    || time.equals("19:30");
+        if ("Evening".equals(period)) {
+            return "17:30".equals(time)
+                    || "18:30".equals(time)
+                    || "19:30".equals(time);
         }
 
         return false;
@@ -220,8 +147,7 @@ public class VoteController {
             String weekday,
             String period,
             String time,
-            String pickupLocation
-    ) {
+            String pickupLocation) {
     }
 }
 

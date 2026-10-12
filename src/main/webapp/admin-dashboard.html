@@ -1,828 +1,1226 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1f2937">
+    <title>Admin Dashboard | Schedule</title>
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    <title>Admin Dashboard - Residence Voting</title>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1f2937;
+        }
 
-    <link rel="stylesheet" href="/style.css">
+        header {
+            background: #1f2937;
+            color: white;
+            padding: 18px 20px;
+        }
 
+        .header-inner {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: #d1d5db;
+            font-size: 13px;
+        }
+
+        .logout-button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 11px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 25px auto 45px;
+            padding: 0 18px;
+        }
+
+        .welcome {
+            margin-bottom: 24px;
+        }
+
+        .welcome h2 {
+            margin: 0 0 8px;
+        }
+
+        .welcome p {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .menu-button {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 19px;
+            text-align: left;
+            cursor: pointer;
+            color: #1f2937;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            font: inherit;
+        }
+
+        .menu-button:hover {
+            border-color: #93c5fd;
+            background: #f9fbff;
+        }
+
+        .menu-button strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .menu-button span {
+            display: block;
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .panel {
+            display: none;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 13px;
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 9px rgba(0, 0, 0, 0.04);
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .panel h2 {
+            margin: 0 0 8px;
+        }
+
+        .panel-description {
+            color: #6b7280;
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .toolbar-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 16px 0 7px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font: inherit;
+            background: white;
+            color: #1f2937;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid #bfdbfe;
+            border-color: #2563eb;
+        }
+
+        textarea {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 18px;
+        }
+
+        .primary-button {
+            background: #1f2937;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 18px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .secondary-button {
+            background: #e5e7eb;
+            color: #1f2937;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            padding: 13px;
+            margin-top: 17px;
+            border-radius: 8px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .message.success {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .message.error {
+            display: block;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .message.info {
+            display: block;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th,
+        td {
+            padding: 13px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            background: #f9fafb;
+            font-weight: bold;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .record-list {
+            display: grid;
+            gap: 13px;
+        }
+
+        .record-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 17px;
+        }
+
+        .record-card h3 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .record-card p {
+            margin: 8px 0;
+            line-height: 1.5;
+            color: #4b5563;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .record-date {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .empty-state {
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .status-label {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 750px) {
+            .menu {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 500px) {
+            header h1 {
+                font-size: 19px;
+            }
+
+            .header-inner {
+                align-items: flex-start;
+            }
+
+            .menu {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 18px 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toolbar {
+                align-items: stretch;
+            }
+
+            .toolbar-left {
+                width: 100%;
+            }
+
+            .toolbar-left input,
+            .toolbar-left select {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
+    <header>
+        <div class="header-inner">
+            <div>
+                <h1>Schedule Admin</h1>
+                <p>Residence Voting Management</p>
+            </div>
 
-    <nav class="navbar">
-
-        <div class="logo">
-
-            <img src="/icons/logo-512.png"
-                 alt="Residence Voting Logo">
-
-            <span>Residence Voting - Admin</span>
-
-        </div>
-
-        <div class="nav-links">
-
-            <a href="/admin-dashboard.html">
-                Dashboard
-            </a>
-
-            <a href="/index.html"
-               onclick="logout()">
+            <button class="logout-button" id="logoutButton" type="button">
                 Logout
-            </a>
-
+            </button>
         </div>
+    </header>
 
-    </nav>
-
-
-    <section class="hero">
-
-        <div class="hero-content">
-
-            <h1>
-                Admin / Driver Dashboard
-            </h1>
-
+    <main>
+        <section class="welcome">
+            <h2>Admin Dashboard</h2>
             <p>
-                Manage registered students and view the transport schedule.
+                Manage registered students, drivers, transport schedules,
+                announcements and residence complaints.
+            </p>
+        </section>
+
+        <section class="menu" aria-label="Admin dashboard menu">
+            <button class="menu-button" type="button"
+                    data-panel="studentsPanel">
+                <strong>Registered Students</strong>
+                <span>View student accounts registered on the system.</span>
+            </button>
+
+            <button class="menu-button" type="button"
+                    data-panel="driverPanel">
+                <strong>Create Driver Account</strong>
+                <span>Create a driver login account.</span>
+            </button>
+
+            <button class="menu-button" type="button"
+                    data-panel="schedulePanel">
+                <strong>Transport Schedule</strong>
+                <span>View student transport votes for a selected date.</span>
+            </button>
+
+            <button class="menu-button" type="button"
+                    data-panel="announcementsPanel">
+                <strong>Announcements</strong>
+                <span>Publish and review residence announcements.</span>
+            </button>
+
+            <button class="menu-button" type="button"
+                    data-panel="complaintsPanel">
+                <strong>Complaints &amp; Support</strong>
+                <span>Review complaints submitted by students.</span>
+            </button>
+        </section>
+
+        <div id="globalMessage" class="message" role="status"
+             aria-live="polite"></div>
+
+        <!-- REGISTERED STUDENTS -->
+        <section class="panel" id="studentsPanel">
+            <h2>Registered Students</h2>
+            <p class="panel-description">
+                View the student accounts registered on the platform.
             </p>
 
-
-            <div class="admin-menu">
-
-                <button
-                    class="admin-menu-button"
-                    onclick="showStudents()">
-
-                    Registered Students
-
-                </button>
-
-
-                <button
-                    class="admin-menu-button"
-                    onclick="showVotes()">
-
-                    Transport Schedule
-
-                </button>
-
+            <div class="toolbar">
+                <span id="studentCount">Loading students...</span>
+                <button class="secondary-button" id="refreshStudents"
+                        type="button">Refresh</button>
             </div>
 
-
-            <!-- REGISTERED STUDENTS -->
-
-            <div
-                id="studentsSection"
-                class="admin-section"
-                style="display: none;">
-
-                <h2>
-                    Registered Students
-                </h2>
-
-
-                <h3 id="totalUsers">
-                    Total Students: 0
-                </h3>
-
-
-                <table class="admin-table">
-
+            <div class="table-wrapper">
+                <table>
                     <thead>
-
                         <tr>
-
-                            <th>
-                                Student ID
-                            </th>
-
+                            <th>Student ID</th>
                         </tr>
-
                     </thead>
-
-
-                    <tbody id="usersTable">
-
+                    <tbody id="studentsTable">
+                        <tr>
+                            <td>Loading...</td>
+                        </tr>
                     </tbody>
-
                 </table>
-
             </div>
 
+            <div id="studentsMessage" class="message"
+                 role="status" aria-live="polite"></div>
+        </section>
 
-            <!-- TRANSPORT SCHEDULE -->
+        <!-- CREATE DRIVER -->
+        <section class="panel" id="driverPanel">
+            <h2>Create Driver Account</h2>
+            <p class="panel-description">
+                Create an account for an authorised residence transport driver.
+            </p>
 
-            <div
-                id="votesSection"
-                class="admin-section"
-                style="display: none;">
+            <form id="driverForm">
+                <div class="form-grid">
+                    <div>
+                        <label for="driverId">Driver ID</label>
+                        <input id="driverId" name="driverId"
+                               type="text" maxlength="100"
+                               autocomplete="off" required>
+                    </div>
 
-                <h2>
-                    Select Transport Day
-                </h2>
+                    <div>
+                        <label for="driverPassword">Password</label>
+                        <input id="driverPassword" name="password"
+                               type="password" minlength="12"
+                               autocomplete="new-password" required>
+                    </div>
 
-
-                <label for="weekday">
-                    Select Weekday
-                </label>
-
-
-                <select id="weekday">
-
-                    <option value="">
-                        Select Weekday
-                    </option>
-
-                    <option value="Monday">
-                        Monday
-                    </option>
-
-                    <option value="Tuesday">
-                        Tuesday
-                    </option>
-
-                    <option value="Wednesday">
-                        Wednesday
-                    </option>
-
-                    <option value="Thursday">
-                        Thursday
-                    </option>
-
-                    <option value="Friday">
-                        Friday
-                    </option>
-
-                    <option value="Saturday">
-                        Saturday
-                    </option>
-
-                    <option value="Sunday">
-                        Sunday
-                    </option>
-
-                </select>
-
-
-                <label for="voteDate">
-                    Date
-                </label>
-
-
-                <input
-                    type="text"
-                    id="voteDate"
-                    readonly
-                    placeholder="Date will be calculated automatically">
-
-
-                <br>
-                <br>
-
-
-                <button
-                    class="admin-menu-button"
-                    onclick="loadVotes()">
-
-                    View Schedule
-
-                </button>
-
-
-                <h2 id="selectedDate">
-                    Select a day to view the schedule.
-                </h2>
-
-
-                <h3 id="totalVotes">
-                    Total Passengers: 0
-                </h3>
-
-
-                <!-- MORNING -->
-
-                <div class="admin-section">
-
-                    <h2>
-                        Morning
-                    </h2>
-
-                    <h3 id="morningCount">
-                        Passengers: 0
-                    </h3>
-
-
-                    <table class="admin-table">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>
-                                    Time
-                                </th>
-
-                                <th>
-                                    Student ID
-                                </th>
-
-                                <th>
-                                    Pickup Location
-                                </th>
-
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody id="morningTable">
-
-                        </tbody>
-
-                    </table>
-
+                    <div>
+                        <label for="confirmDriverPassword">
+                            Confirm Password
+                        </label>
+                        <input id="confirmDriverPassword"
+                               name="confirmPassword"
+                               type="password" minlength="12"
+                               autocomplete="new-password" required>
+                    </div>
                 </div>
 
+                <button class="primary-button" id="createDriverButton"
+                        type="submit">Create Driver Account</button>
 
-                <!-- AFTERNOON -->
+                <div id="driverMessage" class="message"
+                     role="status" aria-live="polite"></div>
+            </form>
+        </section>
 
-                <div class="admin-section">
+        <!-- TRANSPORT SCHEDULE -->
+        <section class="panel" id="schedulePanel">
+            <h2>Transport Schedule</h2>
+            <p class="panel-description">
+                View student votes for a specific transport date.
+            </p>
 
-                    <h2>
-                        Afternoon
-                    </h2>
-
-                    <h3 id="afternoonCount">
-                        Passengers: 0
-                    </h3>
-
-
-                    <table class="admin-table">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>
-                                    Time
-                                </th>
-
-                                <th>
-                                    Student ID
-                                </th>
-
-                                <th>
-                                    Pickup Location
-                                </th>
-
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody id="afternoonTable">
-
-                        </tbody>
-
-                    </table>
-
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <label for="scheduleDate">Select Date</label>
+                    <input id="scheduleDate" type="date" required>
                 </div>
 
-
-                <!-- EVENING -->
-
-                <div class="admin-section">
-
-                    <h2>
-                        Evening
-                    </h2>
-
-                    <h3 id="eveningCount">
-                        Passengers: 0
-                    </h3>
-
-
-                    <table class="admin-table">
-
-                        <thead>
-
-                            <tr>
-
-                                <th>
-                                    Time
-                                </th>
-
-                                <th>
-                                    Student ID
-                                </th>
-
-                                <th>
-                                    Pickup Location
-                                </th>
-
-                            </tr>
-
-                        </thead>
-
-
-                        <tbody id="eveningTable">
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
+                <button class="secondary-button" id="loadScheduleButton"
+                        type="button">Load Schedule</button>
             </div>
 
-        </div>
+            <div id="scheduleSummary" class="empty-state">
+                Select a date to view the transport schedule.
+            </div>
 
-    </section>
+            <div class="table-wrapper" style="margin-top: 18px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Period</th>
+                            <th>Time</th>
+                            <th>Pickup Location</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleTable">
+                        <tr>
+                            <td colspan="4">Select a date to load votes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
+            <div id="scheduleMessage" class="message"
+                 role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+        <section class="panel" id="announcementsPanel">
+            <h2>Announcements</h2>
+            <p class="panel-description">
+                Publish updates that logged-in students can view on their
+                Announcements and Notifications pages.
+            </p>
+
+            <form id="announcementForm">
+                <label for="announcementTitle">Announcement Title</label>
+                <input id="announcementTitle" name="title"
+                       type="text" maxlength="150" required>
+
+                <label for="announcementMessage">Announcement Message</label>
+                <textarea id="announcementMessage" name="message"
+                          maxlength="5000" required></textarea>
+
+                <button class="primary-button" id="publishButton"
+                        type="submit">Publish Announcement</button>
+
+                <div id="announcementMessageBox" class="message"
+                     role="status" aria-live="polite"></div>
+            </form>
+
+            <hr style="border: 0; border-top: 1px solid #e5e7eb;
+                       margin: 26px 0;">
+
+            <div class="toolbar">
+                <h3 style="margin: 0;">Published Announcements</h3>
+                <button class="secondary-button" id="refreshAnnouncements"
+                        type="button">Refresh</button>
+            </div>
+
+            <div id="announcementsList" class="record-list">
+                <div class="empty-state">Loading announcements...</div>
+            </div>
+        </section>
+
+        <!-- COMPLAINTS -->
+        <section class="panel" id="complaintsPanel">
+            <h2>Complaints &amp; Support</h2>
+            <p class="panel-description">
+                Review residence complaints submitted by students.
+            </p>
+
+            <div class="toolbar">
+                <span id="complaintCount">Complaints not loaded yet.</span>
+                <button class="secondary-button" id="refreshComplaints"
+                        type="button">Refresh</button>
+            </div>
+
+            <div id="complaintsList" class="record-list">
+                <div class="empty-state">
+                    Open this section to load student complaints.
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script>
+        const panels = document.querySelectorAll(".panel");
+        const globalMessage = document.getElementById("globalMessage");
 
-        if (
-            localStorage.getItem("adminLoggedIn") !== "true"
-        ) {
+        function showPanel(panelId) {
+            panels.forEach(function (panel) {
+                panel.classList.toggle("active", panel.id === panelId);
+            });
 
-            window.location.replace("/login.html");
+            globalMessage.className = "message";
+            globalMessage.textContent = "";
 
-        }
-
-
-        const weekday =
-            document.getElementById("weekday");
-
-
-        const voteDate =
-            document.getElementById("voteDate");
-
-
-        weekday.addEventListener(
-            "change",
-            function() {
-
-                calculateDate();
-
+            if (panelId === "studentsPanel") {
+                loadStudents();
+            } else if (panelId === "schedulePanel") {
+                loadSchedule();
+            } else if (panelId === "announcementsPanel") {
+                loadAnnouncements();
+            } else if (panelId === "complaintsPanel") {
+                loadComplaints();
             }
-        );
+        }
 
+        document.querySelectorAll("[data-panel]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                showPanel(button.dataset.panel);
+            });
+        });
 
-        function calculateDate() {
+        function showSectionMessage(elementId, text, type) {
+            const element = document.getElementById(elementId);
+            element.className = "message " + (type || "info");
+            element.textContent = text;
+        }
 
-            if (!weekday.value) {
+        async function readResponse(response) {
+            const text = await response.text();
 
-                voteDate.value = "";
-
-                return;
-
+            if (!text) {
+                return {};
             }
-
-
-            const days = {
-
-                Sunday: 0,
-                Monday: 1,
-                Tuesday: 2,
-                Wednesday: 3,
-                Thursday: 4,
-                Friday: 5,
-                Saturday: 6
-
-            };
-
-
-            const today = new Date();
-
-            today.setHours(
-                0,
-                0,
-                0,
-                0
-            );
-
-
-            const targetDay =
-                days[weekday.value];
-
-
-            const currentDay =
-                today.getDay();
-
-
-            let difference =
-                targetDay - currentDay;
-
-
-            if (difference < 0) {
-
-                difference += 7;
-
-            }
-
-
-            const selectedDate =
-                new Date(today);
-
-
-            selectedDate.setDate(
-                today.getDate() + difference
-            );
-
-
-            const year =
-                selectedDate.getFullYear();
-
-
-            const month =
-                String(
-                    selectedDate.getMonth() + 1
-                ).padStart(2, "0");
-
-
-            const day =
-                String(
-                    selectedDate.getDate()
-                ).padStart(2, "0");
-
-
-            voteDate.value =
-                year + "-" +
-                month + "-" +
-                day;
-
-        }
-
-
-        function showStudents() {
-
-            document.getElementById(
-                "studentsSection"
-            ).style.display = "block";
-
-
-            document.getElementById(
-                "votesSection"
-            ).style.display = "none";
-
-
-            loadUsers();
-
-        }
-
-
-        function showVotes() {
-
-            document.getElementById(
-                "studentsSection"
-            ).style.display = "none";
-
-
-            document.getElementById(
-                "votesSection"
-            ).style.display = "block";
-
-
-            document.getElementById(
-                "selectedDate"
-            ).textContent =
-                "Select a day to view the schedule.";
-
-        }
-
-
-        async function loadUsers() {
 
             try {
-
-                const response =
-                    await fetch(
-                        "/api/admin/users"
-                    );
-
-
-                if (!response.ok) {
-
-                    throw new Error(
-                        "Could not load users"
-                    );
-
-                }
-
-
-                const users =
-                    await response.json();
-
-
-                document.getElementById(
-                    "totalUsers"
-                ).textContent =
-                    "Total Students: " +
-                    users.length;
-
-
-                const table =
-                    document.getElementById(
-                        "usersTable"
-                    );
-
-
-                table.innerHTML = "";
-
-
-                users.forEach(
-                    function(user) {
-
-                        const row =
-                            document.createElement(
-                                "tr"
-                            );
-
-
-                        row.innerHTML =
-                            "<td>" +
-                            user.studentId +
-                            "</td>";
-
-
-                        table.appendChild(row);
-
-                    }
-                );
-
+                return JSON.parse(text);
             } catch (error) {
-
-                document.getElementById(
-                    "totalUsers"
-                ).textContent =
-                    "Could not load students.";
-
-                console.log(error);
-
+                return { message: text };
             }
-
         }
 
+        function errorMessage(data, fallback) {
+            if (data && data.detail) {
+                return data.detail;
+            }
 
-        async function loadVotes() {
+            if (data && data.message) {
+                return data.message;
+            }
 
-            const date =
-                voteDate.value;
+            return fallback;
+        }
 
+        async function handleAccessFailure(response) {
+            if (response.status === 401 || response.status === 403) {
+                globalMessage.className = "message error";
+                globalMessage.textContent =
+                    "Your administrator session is missing or expired. " +
+                    "Please log in again.";
+
+                return true;
+            }
+
+            return false;
+        }
+
+        // REGISTERED STUDENTS
+
+        async function loadStudents() {
+            const tbody = document.getElementById("studentsTable");
+            const count = document.getElementById("studentCount");
+
+            tbody.replaceChildren();
+
+            const loadingRow = document.createElement("tr");
+            const loadingCell = document.createElement("td");
+            loadingCell.textContent = "Loading students...";
+            loadingRow.appendChild(loadingCell);
+            tbody.appendChild(loadingRow);
+
+            try {
+                const response = await fetch("/api/admin/users", {
+                    credentials: "same-origin",
+                    headers: { "Accept": "application/json" }
+                });
+
+                if (await handleAccessFailure(response)) {
+                    count.textContent = "Access required";
+                    tbody.replaceChildren();
+                    return;
+                }
+
+                const data = await readResponse(response);
+
+                if (!response.ok) {
+                    throw new Error(errorMessage(
+                        data, "Could not load registered students."
+                    ));
+                }
+
+                const students = Array.isArray(data)
+                    ? data
+                    : Array.isArray(data.users)
+                        ? data.users
+                        : [];
+
+                tbody.replaceChildren();
+
+                count.textContent = students.length +
+                    (students.length === 1
+                        ? " registered student"
+                        : " registered students");
+
+                if (students.length === 0) {
+                    const row = document.createElement("tr");
+                    const cell = document.createElement("td");
+                    cell.textContent = "No students found.";
+                    row.appendChild(cell);
+                    tbody.appendChild(row);
+                    return;
+                }
+
+                students.forEach(function (student) {
+                    const row = document.createElement("tr");
+                    const cell = document.createElement("td");
+
+                    cell.textContent =
+                        student.studentId ||
+                        student.id ||
+                        student.username ||
+                        "ID unavailable";
+
+                    row.appendChild(cell);
+                    tbody.appendChild(row);
+                });
+
+            } catch (error) {
+                count.textContent = "Unable to load students";
+                tbody.replaceChildren();
+
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.textContent = error.message;
+                row.appendChild(cell);
+                tbody.appendChild(row);
+            }
+        }
+
+        document.getElementById("refreshStudents")
+            .addEventListener("click", loadStudents);
+
+        // CREATE DRIVER ACCOUNT
+
+        document.getElementById("driverForm")
+            .addEventListener("submit", async function (event) {
+                event.preventDefault();
+
+                const form = event.currentTarget;
+                const button = document.getElementById("createDriverButton");
+                const password = document.getElementById("driverPassword").value;
+                const confirmPassword =
+                    document.getElementById("confirmDriverPassword").value;
+
+                if (password.length < 12) {
+                    showSectionMessage(
+                        "driverMessage",
+                        "The password must contain at least 12 characters.",
+                        "error"
+                    );
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    showSectionMessage(
+                        "driverMessage",
+                        "The passwords do not match.",
+                        "error"
+                    );
+                    return;
+                }
+
+                button.disabled = true;
+                button.textContent = "Creating account...";
+
+                try {
+                    const response = await fetch("/api/admin/drivers", {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded;charset=UTF-8",
+                            "Accept": "application/json"
+                        },
+                        body: new URLSearchParams(
+                            new FormData(form)
+                        ).toString()
+                    });
+
+                    if (await handleAccessFailure(response)) {
+                        return;
+                    }
+
+                    const data = await readResponse(response);
+
+                    if (!response.ok) {
+                        throw new Error(errorMessage(
+                            data, "Could not create the driver account."
+                        ));
+                    }
+
+                    showSectionMessage(
+                        "driverMessage",
+                        errorMessage(data, "Driver account created successfully."),
+                        "success"
+                    );
+
+                    form.reset();
+
+                } catch (error) {
+                    showSectionMessage(
+                        "driverMessage", error.message, "error"
+                    );
+                } finally {
+                    button.disabled = false;
+                    button.textContent = "Create Driver Account";
+                }
+            });
+
+        // TRANSPORT SCHEDULE
+
+        async function loadSchedule() {
+            const date = document.getElementById("scheduleDate").value;
+            const tbody = document.getElementById("scheduleTable");
+            const summary = document.getElementById("scheduleSummary");
 
             if (!date) {
-
-                alert(
-                    "Please select a weekday first."
-                );
-
+                summary.textContent = "Please select a date first.";
                 return;
-
             }
 
+            tbody.replaceChildren();
+
+            const loadingRow = document.createElement("tr");
+            const loadingCell = document.createElement("td");
+            loadingCell.colSpan = 4;
+            loadingCell.textContent = "Loading schedule...";
+            loadingRow.appendChild(loadingCell);
+            tbody.appendChild(loadingRow);
 
             try {
+                const response = await fetch(
+                    "/api/admin/votes?date=" + encodeURIComponent(date),
+                    {
+                        credentials: "same-origin",
+                        headers: { "Accept": "application/json" }
+                    }
+                );
 
-                const response =
-                    await fetch(
-                        "/api/admin/votes?date=" +
-                        encodeURIComponent(date)
-                    );
+                if (await handleAccessFailure(response)) {
+                    summary.textContent = "Administrator access required.";
+                    tbody.replaceChildren();
+                    return;
+                }
 
+                const data = await readResponse(response);
 
                 if (!response.ok) {
-
-                    throw new Error(
-                        "Could not load votes"
-                    );
-
+                    throw new Error(errorMessage(
+                        data, "Could not load the transport schedule."
+                    ));
                 }
 
+                const votes = Array.isArray(data)
+                    ? data
+                    : Array.isArray(data.votes)
+                        ? data.votes
+                        : [];
 
-                const votes =
-                    await response.json();
+                tbody.replaceChildren();
 
+                const periodCounts = {
+                    Morning: 0,
+                    Afternoon: 0,
+                    Evening: 0
+                };
 
-                document.getElementById(
-                    "selectedDate"
-                ).textContent =
-                    "Transport Schedule - " +
-                    weekday.value +
-                    " (" +
-                    date +
-                    ")";
+                votes.forEach(function (vote) {
+                    const period = vote.period || "Other";
 
+                    if (Object.prototype.hasOwnProperty.call(
+                        periodCounts, period
+                    )) {
+                        periodCounts[period]++;
+                    }
+                });
 
-                document.getElementById(
-                    "totalVotes"
-                ).textContent =
-                    "Total Passengers: " +
-                    votes.length;
+                summary.textContent =
+                    "Date: " + date +
+                    " | Total passengers: " + votes.length +
+                    " | Morning: " + periodCounts.Morning +
+                    " | Afternoon: " + periodCounts.Afternoon +
+                    " | Evening: " + periodCounts.Evening;
 
+                if (votes.length === 0) {
+                    const row = document.createElement("tr");
+                    const cell = document.createElement("td");
+                    cell.colSpan = 4;
+                    cell.textContent = "No votes found for this date.";
+                    row.appendChild(cell);
+                    tbody.appendChild(row);
+                    return;
+                }
 
-                displaySchedule(votes);
+                votes.forEach(function (vote) {
+                    const row = document.createElement("tr");
+
+                    [
+                        vote.studentId || vote.student_id || "Unavailable",
+                        vote.period || "—",
+                        vote.time || "—",
+                        vote.pickupLocation || vote.pickup_location || "—"
+                    ].forEach(function (value) {
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        row.appendChild(cell);
+                    });
+
+                    tbody.appendChild(row);
+                });
 
             } catch (error) {
-
-                document.getElementById(
-                    "totalVotes"
-                ).textContent =
-                    "Could not load schedule.";
-
-                console.log(error);
-
+                summary.textContent = error.message;
+                tbody.replaceChildren();
             }
-
         }
 
+        document.getElementById("loadScheduleButton")
+            .addEventListener("click", loadSchedule);
 
-        function displaySchedule(votes) {
+        document.getElementById("scheduleDate").value =
+            new Date().toLocaleDateString("en-CA");
 
-            const morningTable =
-                document.getElementById(
-                    "morningTable"
-                );
+        // ANNOUNCEMENTS
 
+        async function loadAnnouncements() {
+            const list = document.getElementById("announcementsList");
+            list.replaceChildren();
 
-            const afternoonTable =
-                document.getElementById(
-                    "afternoonTable"
-                );
+            const loading = document.createElement("div");
+            loading.className = "empty-state";
+            loading.textContent = "Loading announcements...";
+            list.appendChild(loading);
 
+            try {
+                const response = await fetch("/api/announcements", {
+                    credentials: "same-origin",
+                    headers: { "Accept": "application/json" }
+                });
 
-            const eveningTable =
-                document.getElementById(
-                    "eveningTable"
-                );
+                if (await handleAccessFailure(response)) {
+                    list.replaceChildren();
+                    return;
+                }
 
+                const data = await readResponse(response);
 
-            morningTable.innerHTML = "";
+                if (!response.ok) {
+                    throw new Error(errorMessage(
+                        data, "Could not load announcements."
+                    ));
+                }
 
-            afternoonTable.innerHTML = "";
+                const announcements = Array.isArray(data) ? data : [];
 
-            eveningTable.innerHTML = "";
+                list.replaceChildren();
 
+                if (announcements.length === 0) {
+                    const empty = document.createElement("div");
+                    empty.className = "empty-state";
+                    empty.textContent = "No announcements have been published yet.";
+                    list.appendChild(empty);
+                    return;
+                }
 
-            let morningCount = 0;
+                announcements.forEach(function (announcement) {
+                    const card = document.createElement("article");
+                    card.className = "record-card";
 
-            let afternoonCount = 0;
+                    const title = document.createElement("h3");
+                    title.textContent = announcement.title || "Announcement";
 
-            let eveningCount = 0;
+                    const message = document.createElement("p");
+                    message.textContent = announcement.message || "";
 
+                    const date = document.createElement("div");
+                    date.className = "record-date";
+                    date.textContent =
+                        "Published: " + (announcement.createdAt || "Date unavailable");
 
-            votes.sort(
-                function(a, b) {
+                    card.appendChild(title);
+                    card.appendChild(message);
+                    card.appendChild(date);
+                    list.appendChild(card);
+                });
 
-                    return a.time.localeCompare(
-                        b.time
+            } catch (error) {
+                list.replaceChildren();
+
+                const message = document.createElement("div");
+                message.className = "empty-state";
+                message.textContent = error.message;
+                list.appendChild(message);
+            }
+        }
+
+        document.getElementById("announcementForm")
+            .addEventListener("submit", async function (event) {
+                event.preventDefault();
+
+                const form = event.currentTarget;
+                const button = document.getElementById("publishButton");
+
+                button.disabled = true;
+                button.textContent = "Publishing...";
+
+                try {
+                    const response = await fetch("/api/admin/announcements", {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded;charset=UTF-8",
+                            "Accept": "application/json"
+                        },
+                        body: new URLSearchParams(
+                            new FormData(form)
+                        ).toString()
+                    });
+
+                    if (await handleAccessFailure(response)) {
+                        return;
+                    }
+
+                    const data = await readResponse(response);
+
+                    if (!response.ok) {
+                        throw new Error(errorMessage(
+                            data, "Could not publish the announcement."
+                        ));
+                    }
+
+                    showSectionMessage(
+                        "announcementMessageBox",
+                        errorMessage(data, "Announcement published successfully."),
+                        "success"
                     );
 
+                    form.reset();
+                    await loadAnnouncements();
+
+                } catch (error) {
+                    showSectionMessage(
+                        "announcementMessageBox", error.message, "error"
+                    );
+                } finally {
+                    button.disabled = false;
+                    button.textContent = "Publish Announcement";
                 }
-            );
+            });
 
+        document.getElementById("refreshAnnouncements")
+            .addEventListener("click", loadAnnouncements);
 
-            votes.forEach(
-                function(vote) {
+        // COMPLAINTS
 
-                    const row =
-                        document.createElement(
-                            "tr"
-                        );
+        async function loadComplaints() {
+            const list = document.getElementById("complaintsList");
+            const count = document.getElementById("complaintCount");
 
+            list.replaceChildren();
 
-                    row.innerHTML =
-                        "<td>" +
-                        (vote.time || "") +
-                        "</td>" +
+            const loading = document.createElement("div");
+            loading.className = "empty-state";
+            loading.textContent = "Loading complaints...";
+            list.appendChild(loading);
 
-                        "<td>" +
-                        (vote.studentId || "") +
-                        "</td>" +
+            try {
+                const response = await fetch("/api/admin/complaints", {
+                    credentials: "same-origin",
+                    headers: { "Accept": "application/json" }
+                });
 
-                        "<td>" +
-                        (vote.pickupLocation || "") +
-                        "</td>";
-
-
-                    if (
-                        vote.period === "Morning"
-                    ) {
-
-                        morningTable.appendChild(row);
-
-                        morningCount++;
-
-                    }
-
-
-                    if (
-                        vote.period === "Afternoon"
-                    ) {
-
-                        afternoonTable.appendChild(row);
-
-                        afternoonCount++;
-
-                    }
-
-
-                    if (
-                        vote.period === "Evening"
-                    ) {
-
-                        eveningTable.appendChild(row);
-
-                        eveningCount++;
-
-                    }
-
+                if (await handleAccessFailure(response)) {
+                    count.textContent = "Admin access required";
+                    list.replaceChildren();
+                    return;
                 }
-            );
 
+                const data = await readResponse(response);
 
-            document.getElementById(
-                "morningCount"
-            ).textContent =
-                "Passengers: " +
-                morningCount;
+                if (!response.ok) {
+                    throw new Error(errorMessage(
+                        data, "Could not load complaints."
+                    ));
+                }
 
+                const complaints = Array.isArray(data) ? data : [];
 
-            document.getElementById(
-                "afternoonCount"
-            ).textContent =
-                "Passengers: " +
-                afternoonCount;
+                count.textContent = complaints.length +
+                    (complaints.length === 1
+                        ? " complaint"
+                        : " complaints");
 
+                list.replaceChildren();
 
-            document.getElementById(
-                "eveningCount"
-            ).textContent =
-                "Passengers: " +
-                eveningCount;
+                if (complaints.length === 0) {
+                    const empty = document.createElement("div");
+                    empty.className = "empty-state";
+                    empty.textContent = "There are no complaints yet.";
+                    list.appendChild(empty);
+                    return;
+                }
 
+                complaints.forEach(function (complaint) {
+                    const card = document.createElement("article");
+                    card.className = "record-card";
 
-            if (morningCount === 0) {
+                    const heading = document.createElement("h3");
+                    heading.textContent =
+                        complaint.subject || "Untitled complaint";
 
-                morningTable.innerHTML =
-                    "<tr>" +
-                    "<td colspan='3'>" +
-                    "No morning passengers." +
-                    "</td>" +
-                    "</tr>";
+                    const status = document.createElement("span");
+                    status.className = "status-label";
+                    status.textContent = complaint.status || "Unknown";
 
+                    const reference = document.createElement("p");
+                    reference.textContent =
+                        "Reference: #" + complaint.id;
+
+                    const student = document.createElement("p");
+                    student.textContent =
+                        "Student ID: " + (complaint.studentId || "Unavailable");
+
+                    const category = document.createElement("p");
+                    category.textContent =
+                        "Category: " + (complaint.category || "Other");
+
+                    const description = document.createElement("p");
+                    description.textContent =
+                        complaint.description || "No description provided.";
+
+                    const date = document.createElement("div");
+                    date.className = "record-date";
+                    date.textContent =
+                        "Submitted: " + (complaint.createdAt || "Date unavailable");
+
+                    card.appendChild(heading);
+                    card.appendChild(status);
+                    card.appendChild(reference);
+                    card.appendChild(student);
+                    card.appendChild(category);
+                    card.appendChild(description);
+                    card.appendChild(date);
+
+                    list.appendChild(card);
+                });
+
+            } catch (error) {
+                count.textContent = "Unable to load complaints";
+                list.replaceChildren();
+
+                const message = document.createElement("div");
+                message.className = "empty-state";
+                message.textContent = error.message;
+                list.appendChild(message);
             }
-
-
-            if (afternoonCount === 0) {
-
-                afternoonTable.innerHTML =
-                    "<tr>" +
-                    "<td colspan='3'>" +
-                    "No afternoon passengers." +
-                    "</td>" +
-                    "</tr>";
-
-            }
-
-
-            if (eveningCount === 0) {
-
-                eveningTable.innerHTML =
-                    "<tr>" +
-                    "<td colspan='3'>" +
-                    "No evening passengers." +
-                    "</td>" +
-                    "</tr>";
-
-            }
-
         }
 
+        document.getElementById("refreshComplaints")
+            .addEventListener("click", loadComplaints);
 
-        function logout() {
+        // LOGOUT
 
-            localStorage.removeItem(
-                "adminLoggedIn"
-            );
+        document.getElementById("logoutButton")
+            .addEventListener("click", async function () {
+                const button = this;
+                button.disabled = true;
+                button.textContent = "Logging out...";
 
-            localStorage.removeItem(
-                "userType"
-            );
+                try {
+                    const response = await fetch("/api/logout", {
+                        method: "POST",
+                        credentials: "same-origin"
+                    });
 
-        }
+                    if (!response.ok) {
+                        throw new Error("Logout request failed.");
+                    }
 
+                    localStorage.removeItem("adminLoggedIn");
+                    localStorage.removeItem("userType");
+                    localStorage.removeItem("studentId");
+
+                    window.location.replace("/login.html");
+
+                } catch (error) {
+                    button.disabled = false;
+                    button.textContent = "Logout";
+
+                    globalMessage.className = "message error";
+                    globalMessage.textContent =
+                        "Could not complete logout. Please try again.";
+                }
+            });
+
+        // Open the students panel first.
+        showPanel("studentsPanel");
     </script>
-
 </body>
-
 </html>

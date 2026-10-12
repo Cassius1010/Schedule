@@ -1,6 +1,9 @@
 
 package manyopa;
 
+import jakarta.servlet.http.HttpSession;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -14,7 +17,19 @@ import java.util.Map;
 public class ResultsController {
 
     @GetMapping("/api/results")
-    public Map<String, Integer> results() {
+    public ResponseEntity<?> results(HttpSession session) {
+
+        boolean studentLoggedIn =
+                session.getAttribute("studentId") != null;
+
+        boolean adminLoggedIn =
+                session.getAttribute("adminUsername") != null;
+
+        if (!studentLoggedIn && !adminLoggedIn) {
+            return ResponseEntity
+                    .status(HttpStatus.UNAUTHORIZED)
+                    .body("Please log in to view results");
+        }
 
         Map<String, Integer> results = new LinkedHashMap<>();
 
@@ -30,12 +45,13 @@ public class ResultsController {
         results.put("Evening - 18:30", countVotes("Evening", "18:30"));
         results.put("Evening - 19:30", countVotes("Evening", "19:30"));
 
-        return results;
+        return ResponseEntity.ok(results);
     }
 
     private int countVotes(String period, String time) {
 
-    	String sql = "SELECT COUNT(*) FROM votes WHERE period = ? AND time = ?";
+        String sql =
+                "SELECT COUNT(*) FROM votes WHERE period = ? AND time = ?";
 
         try (Connection connection = Database.connect();
              PreparedStatement statement =
@@ -44,18 +60,15 @@ public class ResultsController {
             statement.setString(1, period);
             statement.setString(2, time);
 
-            ResultSet resultSet =
-                    statement.executeQuery();
-
-            if (resultSet.next()) {
-                return resultSet.getInt(1);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    return resultSet.getInt(1);
+                }
             }
 
         } catch (Exception e) {
-
-            System.out.println(
-                    "RESULT ERROR: " + e.getMessage()
-            );
+            System.err.println("RESULT ERROR: " + e.getMessage());
+            throw new RuntimeException("Could not load results", e);
         }
 
         return 0;
