@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Login - Residence Voting</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img src="/icons/logo-512.png" alt="Residence Voting Logo">
+        <span>Residence Voting</span>
+    </div>
+    <div class="nav-links">
+        <a href="/index.html">Home</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Driver Login</h1>
+        <p>Sign in using the Driver ID and password provided by your administrator.</p>
+
+        <form id="driverLoginForm">
+            <label for="driverId">Driver ID</label>
+            <input
+                type="text"
+                id="driverId"
+                name="driverId"
+                placeholder="Enter your Driver ID"
+                autocomplete="username"
+                required>
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required>
+
+            <button type="submit" id="loginButton" class="btn btn-primary">
+                Login
+            </button>
+
+            <p id="message" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+</section>
+
+<script>
+    const form = document.getElementById("driverLoginForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("loginButton");
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        message.textContent = "";
+        button.disabled = true;
+        button.textContent = "Signing in...";
+
+        try {
+            const data = new URLSearchParams();
+            data.set("driverId", document.getElementById("driverId").value.trim());
+            data.set("password", document.getElementById("password").value);
+
+            const response = await fetch("/api/driver/login", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: data.toString()
+            });
+
+            const result = await response.text();
+
+            if (!response.ok || result !== "Driver login successful") {
+                message.textContent = result || "Driver login failed.";
+                return;
+            }
+
+            localStorage.removeItem("adminLoggedIn");
+            localStorage.removeItem("studentId");
+            localStorage.setItem("userType", "driver");
+            localStorage.setItem("driverLoggedIn", "true");
+
+            window.location.replace("/driver-dashboard.html");
+
+        } catch (error) {
+            message.textContent = "Could not contact the server. Please try again.";
+            console.error(error);
+        } finally {
+            button.disabled = false;
+            button.textContent = "Login";
+        }
+    });
+</script>
+
+</body>
+</html>

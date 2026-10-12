@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1f2937">
+    <title>Notifications | Schedule</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1f2937;
+        }
+
+        header {
+            background: #1f2937;
+            color: white;
+            padding: 18px 20px;
+        }
+
+        .header-content {
+            max-width: 850px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        nav {
+            max-width: 850px;
+            margin: auto;
+            padding: 15px 20px;
+        }
+
+        nav a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 15px auto 35px;
+            padding: 0 16px;
+        }
+
+        .intro {
+            margin-bottom: 22px;
+        }
+
+        .intro h2 {
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .count {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 14px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .refresh-button {
+            background: #1f2937;
+            color: white;
+        }
+
+        .notification {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 14px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .notification h3 {
+            margin: 0 0 10px;
+            font-size: 17px;
+            overflow-wrap: anywhere;
+        }
+
+        .notification p {
+            margin: 0 0 14px;
+            color: #4b5563;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-date {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        .notice-label {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            line-height: 1.5;
+            color: #4b5563;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 19px;
+            }
+
+            .notification {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Schedule</h1>
+            <span>Notifications</span>
+        </div>
+    </header>
+
+    <nav>
+        <a href="/dashboard.html">← Back to Dashboard</a>
+    </nav>
+
+    <main>
+        <section class="intro">
+            <h2>Notifications</h2>
+            <p>
+                Stay informed about residence announcements and important
+                updates from your administrator.
+            </p>
+        </section>
+
+        <div class="toolbar">
+            <span class="count" id="notificationCount">
+                Loading updates...
+            </span>
+
+            <button class="refresh-button" id="refreshButton" type="button">
+                Refresh
+            </button>
+        </div>
+
+        <section id="notificationsList" aria-live="polite">
+            <div class="message">Loading notifications...</div>
+        </section>
+    </main>
+
+    <script>
+        async function loadNotifications() {
+            const list = document.getElementById("notificationsList");
+            const count = document.getElementById("notificationCount");
+
+            list.replaceChildren();
+
+            const loading = document.createElement("div");
+            loading.className = "message";
+            loading.textContent = "Loading notifications...";
+            list.appendChild(loading);
+
+            try {
+                const response = await fetch("/api/announcements", {
+                    method: "GET",
+                    credentials: "same-origin",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+
+                if (response.status === 401) {
+                    count.textContent = "Login required";
+                    list.replaceChildren();
+
+                    const message = document.createElement("div");
+                    message.className = "message error";
+                    message.textContent =
+                        "Your session has expired. Please log in again.";
+
+                    list.appendChild(message);
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("Could not load updates.");
+                }
+
+                const announcements = await response.json();
+
+                list.replaceChildren();
+
+                if (!Array.isArray(announcements) ||
+                    announcements.length === 0) {
+
+                    count.textContent = "0 notifications";
+
+                    const empty = document.createElement("div");
+                    empty.className = "message";
+                    empty.textContent =
+                        "You're all caught up. There are no announcements yet.";
+
+                    list.appendChild(empty);
+                    return;
+                }
+
+                count.textContent =
+                    announcements.length +
+                    (announcements.length === 1
+                        ? " notification"
+                        : " notifications");
+
+                announcements.forEach(function (announcement) {
+                    const card = document.createElement("article");
+                    card.className = "notification";
+
+                    const label = document.createElement("span");
+                    label.className = "notice-label";
+                    label.textContent = "Residence Announcement";
+
+                    const title = document.createElement("h3");
+                    title.textContent = announcement.title || "Announcement";
+
+                    const message = document.createElement("p");
+                    message.textContent = announcement.message || "";
+
+                    const date = document.createElement("div");
+                    date.className = "notification-date";
+
+                    if (announcement.createdAt) {
+                        const parsedDate =
+                            new Date(announcement.createdAt.replace(" ", "T"));
+
+                        date.textContent = Number.isNaN(parsedDate.getTime())
+                            ? "Date: " + announcement.createdAt
+                            : "Published: " + parsedDate.toLocaleString();
+                    } else {
+                        date.textContent = "Residence update";
+                    }
+
+                    card.appendChild(label);
+                    card.appendChild(title);
+                    card.appendChild(message);
+                    card.appendChild(date);
+
+                    list.appendChild(card);
+                });
+
+            } catch (error) {
+                count.textContent = "Unable to load notifications";
+                list.replaceChildren();
+
+                const message = document.createElement("div");
+                message.className = "message error";
+                message.textContent =
+                    "Could not load notifications. Please try again.";
+
+                list.appendChild(message);
+            }
+        }
+
+        document.getElementById("refreshButton").addEventListener(
+            "click",
+            loadNotifications
+        );
+
+        loadNotifications();
+    </script>
+</body>
+</html>

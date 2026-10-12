@@ -1,2 +1,14 @@
 /bin/
 /target/
+
+# Local database and SQLite files
+voting.db
+voting.db-shm
+voting.db-wal
+*.db-journal
+
+# Build output
+target/
+
+# Local secrets
+.env

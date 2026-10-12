@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Dashboard - Residence Voting</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img src="/icons/logo-512.png" alt="Residence Voting Logo">
+        <span>Residence Voting - Driver</span>
+    </div>
+    <div class="nav-links">
+        <a href="/driver-dashboard.html">Dashboard</a>
+        <a href="/index.html" onclick="logout(event)">Logout</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Driver Dashboard</h1>
+        <p>View the transport bookings for your selected day.</p>
+
+        <div class="admin-section">
+            <h2>Transport Schedule</h2>
+
+            <label for="voteDate">Select Date</label>
+            <input type="date" id="voteDate" required>
+
+            <br><br>
+
+            <button class="admin-menu-button" id="loadButton" onclick="loadVotes()">
+                View Schedule
+            </button>
+
+            <h3 id="selectedDate">Select a date to view bookings.</h3>
+            <h3 id="totalVotes">Total Passengers: 0</h3>
+        </div>
+
+        <div class="admin-section">
+            <h2>Morning</h2>
+            <h3 id="morningCount">Passengers: 0</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Student ID</th>
+                        <th>Pickup Location</th>
+                    </tr>
+                </thead>
+                <tbody id="morningTable"></tbody>
+            </table>
+        </div>
+
+        <div class="admin-section">
+            <h2>Afternoon</h2>
+            <h3 id="afternoonCount">Passengers: 0</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Student ID</th>
+                        <th>Pickup Location</th>
+                    </tr>
+                </thead>
+                <tbody id="afternoonTable"></tbody>
+            </table>
+        </div>
+
+        <div class="admin-section">
+            <h2>Evening</h2>
+            <h3 id="eveningCount">Passengers: 0</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Student ID</th>
+                        <th>Pickup Location</th>
+                    </tr>
+                </thead>
+                <tbody id="eveningTable"></tbody>
+            </table>
+        </div>
+
+        <p id="message" role="status" aria-live="polite"></p>
+    </div>
+</section>
+
+<script>
+    const dateInput = document.getElementById("voteDate");
+    const message = document.getElementById("message");
+    const loadButton = document.getElementById("loadButton");
+
+    // Default to today's date using the local calendar.
+    const now = new Date();
+    dateInput.value = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0")
+    ].join("-");
+
+    function clearTables() {
+        ["morningTable", "afternoonTable", "eveningTable"].forEach(function(id) {
+            document.getElementById(id).replaceChildren();
+        });
+
+        document.getElementById("morningCount").textContent = "Passengers: 0";
+        document.getElementById("afternoonCount").textContent = "Passengers: 0";
+        document.getElementById("eveningCount").textContent = "Passengers: 0";
+        document.getElementById("totalVotes").textContent = "Total Passengers: 0";
+    }
+
+    function sessionExpired() {
+        localStorage.removeItem("driverLoggedIn");
+        localStorage.removeItem("driverId");
+        localStorage.removeItem("userType");
+        window.location.replace("/driver-login.html");
+    }
+
+    async function loadVotes() {
+        const date = dateInput.value;
+
+        if (!date) {
+            message.textContent = "Please select a date.";
+            return;
+        }
+
+        message.textContent = "";
+        loadButton.disabled = true;
+        loadButton.textContent = "Loading...";
+        clearTables();
+
+        try {
+            const response = await fetch(
+                "/api/driver/votes?date=" + encodeURIComponent(date),
+                { credentials: "same-origin" }
+            );
+
+            if (response.status === 401 || response.status === 403) {
+                sessionExpired();
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Could not load schedule. HTTP " + response.status);
+            }
+
+            const votes = await response.json();
+
+            document.getElementById("selectedDate").textContent =
+                "Transport Schedule - " + date;
+
+            document.getElementById("totalVotes").textContent =
+                "Total Passengers: " + votes.length;
+
+            displaySchedule(votes);
+
+        } catch (error) {
+            message.textContent = "Could not load the schedule. Please try again.";
+            console.error(error);
+        } finally {
+            loadButton.disabled = false;
+            loadButton.textContent = "View Schedule";
+        }
+    }
+
+    function displaySchedule(votes) {
+        const counts = {
+            Morning: 0,
+            Afternoon: 0,
+            Evening: 0
+        };
+
+        const tables = {
+            Morning: document.getElementById("morningTable"),
+            Afternoon: document.getElementById("afternoonTable"),
+            Evening: document.getElementById("eveningTable")
+        };
+
+        votes.sort(function(a, b) {
+            return (a.time || "").localeCompare(b.time || "");
+        });
+
+        votes.forEach(function(vote) {
+            const table = tables[vote.period];
+
+            if (!table) return;
+
+            const row = document.createElement("tr");
+
+            [vote.time, vote.studentId, vote.pickupLocation].forEach(function(value) {
+                const cell = document.createElement("td");
+                cell.textContent = value ?? "";
+                row.appendChild(cell);
+            });
+
+            table.appendChild(row);
+            counts[vote.period]++;
+        });
+
+        Object.keys(tables).forEach(function(period) {
+            document.getElementById(
+                period.toLowerCase() + "Count"
+            ).textContent = "Passengers: " + counts[period];
+
+            if (counts[period] === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 3;
+                cell.textContent = "No " + period.toLowerCase() + " passengers.";
+                row.appendChild(cell);
+                tables[period].appendChild(row);
+            }
+        });
+    }
+
+    async function logout(event) {
+        event.preventDefault();
+
+        try {
+            const response = await fetch("/api/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+
+            if (!response.ok) {
+                alert("Logout failed. Please try again.");
+                return;
+            }
+
+            localStorage.removeItem("driverLoggedIn");
+            localStorage.removeItem("driverId");
+            localStorage.removeItem("userType");
+
+            window.location.replace("/index.html");
+
+        } catch (error) {
+            alert("Could not contact the server. Please try again.");
+            console.error(error);
+        }
+    }
+</script>
+
+</body>
+</html>

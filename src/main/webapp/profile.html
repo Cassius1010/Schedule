@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1f2937">
+    <title>My Profile | Schedule</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #1f2937;
+        }
+
+        header {
+            background: #1f2937;
+            color: white;
+            padding: 18px 20px;
+        }
+
+        .header-content {
+            max-width: 850px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        nav {
+            max-width: 850px;
+            margin: auto;
+            padding: 12px 20px;
+        }
+
+        nav a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 650px;
+            margin: 25px auto;
+            padding: 0 16px;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        .profile-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .detail {
+            padding: 16px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .detail:last-of-type {
+            border-bottom: none;
+        }
+
+        .label {
+            display: block;
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .value {
+            font-size: 16px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .message {
+            padding: 14px;
+            background: #eff6ff;
+            border-radius: 8px;
+            color: #1d4ed8;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 22px;
+            background: #1f2937;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .profile-card {
+                padding: 22px 18px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Schedule</h1>
+            <span>My Profile</span>
+        </div>
+    </header>
+
+    <nav>
+        <a href="/dashboard.html">← Back to Dashboard</a>
+    </nav>
+
+    <main>
+        <section class="profile-card">
+            <div class="profile-icon" aria-hidden="true">👤</div>
+
+            <h2>My Profile</h2>
+            <p class="description">
+                View your residence voting account information.
+            </p>
+
+            <div id="message" class="message" role="status">
+                Loading your profile...
+            </div>
+
+            <div id="profileDetails" hidden>
+                <div class="detail">
+                    <span class="label">Student ID</span>
+                    <span class="value" id="studentId"></span>
+                </div>
+
+                <div class="detail">
+                    <span class="label">Account Role</span>
+                    <span class="value" id="role"></span>
+                </div>
+
+                <div class="detail">
+                    <span class="label">Account Status</span>
+                    <span class="status" id="accountStatus"></span>
+                </div>
+            </div>
+
+            <a class="back-button" href="/dashboard.html">
+                Return to Dashboard
+            </a>
+        </section>
+    </main>
+
+    <script>
+        async function loadProfile() {
+            const message = document.getElementById("message");
+            const details = document.getElementById("profileDetails");
+
+            try {
+                const response = await fetch("/api/profile", {
+                    method: "GET",
+                    credentials: "same-origin",
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
+
+                if (response.status === 401) {
+                    message.textContent =
+                        "Your session has expired. Please log in again.";
+                    message.classList.add("error");
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error("Unable to load your profile.");
+                }
+
+                const profile = await response.json();
+
+                document.getElementById("studentId").textContent =
+                    profile.studentId;
+
+                document.getElementById("role").textContent =
+                    profile.role;
+
+                document.getElementById("accountStatus").textContent =
+                    profile.accountStatus;
+
+                message.hidden = true;
+                details.hidden = false;
+
+            } catch (error) {
+                message.textContent =
+                    "Could not load your profile. Please try again.";
+                message.classList.add("error");
+            }
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>
