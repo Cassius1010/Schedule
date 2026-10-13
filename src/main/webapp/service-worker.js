@@ -11,7 +11,7 @@ const FILES_TO_CACHE = [
 
 self.addEventListener("install", function(event) {
 
-```
+
 event.waitUntil(
     caches.open(CACHE_NAME)
         .then(function(cache) {
@@ -57,7 +57,7 @@ self.clients.claim();
 
 self.addEventListener("fetch", function(event) {
 
-```
+
 event.respondWith(
 
     fetch(event.request)
@@ -73,6 +73,6 @@ event.respondWith(
         })
 
 );
-```
+
 
 });

@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="/style.css">
 
     <style>
-        /* Reduce the space above the dashboard cards */
         .hero {
             min-height: auto;
             padding: 25px 20px 10px;
@@ -122,6 +121,7 @@
         }
     </style>
 </head>
+
 <body>
 
 <nav class="navbar">
@@ -132,8 +132,6 @@
 
     <div class="nav-links">
         <a href="/dashboard.html">Dashboard</a>
-        <a href="/vote.html">Vote</a>
-        <a href="/results.html">Results</a>
         <a href="/index.html" onclick="logout(event)">Logout</a>
     </div>
 </nav>
@@ -141,26 +139,23 @@
 <section class="hero">
     <div class="hero-content">
         <h1>Residence Voting Dashboard</h1>
-        <p>Welcome to your residence voting dashboard.</p>
-        <p>Select an option below to continue.</p>
+        <p>Welcome to your residence dashboard.</p>
+        <p>Access your residence services below.</p>
     </div>
 </section>
 
 <main class="dashboard-content">
+	
+	<h2 class="section-heading">Voting</h2>
 
-    <h2 class="section-heading">Voting</h2>
+	<div class="results-box">
+	    <div class="dashboard-buttons">
+	        <a href="/vote.html" class="dashboard-button">
+	            Cast Your Vote
+	        </a>
+	    </div>
+	</div>
 
-    <div class="results-box">
-        <div class="dashboard-buttons">
-            <a href="/vote.html" class="dashboard-button">
-                Cast Your Vote
-            </a>
-
-            <a href="/results.html" class="dashboard-button">
-                View Results
-            </a>
-        </div>
-    </div>
 
     <h2 class="section-heading">Residence Services</h2>
 
@@ -195,14 +190,14 @@
         </a>
 
         <a href="/complaints.html" class="feature-card">
-            <span class="feature-icon" aria-hidden="true">💬</span>
+            <span class="feature-icon" aria-hidden="true">📝</span>
             <h3>Complaints &amp; Support</h3>
             <p>Submit a complaint or request assistance.</p>
             <span class="feature-link">Get support →</span>
         </a>
 
         <a href="/residence-information.html" class="feature-card">
-            <span class="feature-icon" aria-hidden="true">🏢</span>
+            <span class="feature-icon" aria-hidden="true">🏠</span>
             <h3>Residence Information</h3>
             <p>Find residence information and contact details.</p>
             <span class="feature-link">View information →</span>
