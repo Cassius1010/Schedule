@@ -3,7 +3,9 @@ package manyopa;
 
 import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,12 +22,17 @@ import java.util.Map;
 @RestController
 public class AnnouncementController {
 
+    private boolean isAdmin(HttpSession session) {
+        return session.getAttribute("adminUsername") != null;
+    }
+
+    // Load announcements for logged-in students and admins
     @GetMapping("/api/announcements")
     public List<Map<String, Object>> getAnnouncements(
             HttpSession session) {
 
         if (session.getAttribute("studentId") == null
-                && session.getAttribute("adminUsername") == null) {
+                && !isAdmin(session)) {
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED,
                     "Please log in first");
@@ -54,6 +61,8 @@ public class AnnouncementController {
                 item.put("message", result.getString("message"));
                 item.put("createdAt",
                         result.getString("created_at"));
+                item.put("createdBy",
+                        result.getString("created_by"));
 
                 announcements.add(item);
             }
@@ -70,15 +79,14 @@ public class AnnouncementController {
         }
     }
 
+    // Publish an announcement - admins only
     @PostMapping("/api/admin/announcements")
     public String createAnnouncement(
             @RequestParam String title,
             @RequestParam String message,
             HttpSession session) {
 
-        Object admin = session.getAttribute("adminUsername");
-
-        if (admin == null) {
+        if (!isAdmin(session)) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Admin access required");
@@ -111,7 +119,9 @@ public class AnnouncementController {
 
             statement.setString(1, title);
             statement.setString(2, message);
-            statement.setString(3, admin.toString());
+            statement.setString(
+                    3,
+                    session.getAttribute("adminUsername").toString());
 
             statement.executeUpdate();
 
@@ -125,6 +135,97 @@ public class AnnouncementController {
             throw new ResponseStatusException(
                     HttpStatus.INTERNAL_SERVER_ERROR,
                     "Could not publish announcement");
+        }
+    }
+
+    // Delete one announcement - admins only
+    @DeleteMapping("/api/admin/announcements/{id}")
+    public String deleteAnnouncement(
+            @PathVariable int id,
+            HttpSession session) {
+
+        if (!isAdmin(session)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Admin access required");
+        }
+
+        if (id <= 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid announcement ID");
+        }
+
+        String sql = "DELETE FROM announcements WHERE id = ?";
+
+        try (Connection connection = Database.connect();
+             PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+
+            int deleted = statement.executeUpdate();
+
+            if (deleted == 0) {
+                throw new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Announcement not found");
+            }
+
+            return "Announcement deleted successfully";
+
+        } catch (ResponseStatusException e) {
+            throw e;
+        } catch (Exception e) {
+            System.err.println(
+                    "Delete announcement error: "
+                            + e.getMessage());
+
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Could not delete announcement");
+        }
+    }
+
+    // Clear all announcements - admins only, with confirmation
+    @DeleteMapping(
+            value = "/api/admin/announcements",
+            params = "confirm")
+    public String clearAnnouncements(
+            @RequestParam String confirm,
+            HttpSession session) {
+
+        if (!isAdmin(session)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Admin access required");
+        }
+
+        if (!"CLEAR_ALL_ANNOUNCEMENTS".equals(confirm)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Confirmation required to clear announcements");
+        }
+
+        String sql = "DELETE FROM announcements";
+
+        try (Connection connection = Database.connect();
+             PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+            int deleted = statement.executeUpdate();
+
+            return "Announcements cleared successfully. "
+                    + "Deleted: " + deleted;
+
+        } catch (Exception e) {
+            System.err.println(
+                    "Clear announcements error: "
+                            + e.getMessage());
+
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR,
+                    "Could not clear announcements");
         }
     }
 }
