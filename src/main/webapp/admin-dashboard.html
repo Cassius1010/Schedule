@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,9 +8,7 @@
     <title>Admin Dashboard | Schedule</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -33,16 +32,8 @@
             gap: 15px;
         }
 
-        header h1 {
-            margin: 0;
-            font-size: 23px;
-        }
-
-        header p {
-            margin: 5px 0 0;
-            color: #d1d5db;
-            font-size: 13px;
-        }
+        header h1 { margin: 0; font-size: 23px; }
+        header p { margin: 5px 0 0; color: #d1d5db; font-size: 13px; }
 
         .logout-button {
             background: #dc2626;
@@ -60,18 +51,9 @@
             padding: 0 18px;
         }
 
-        .welcome {
-            margin-bottom: 24px;
-        }
-
-        .welcome h2 {
-            margin: 0 0 8px;
-        }
-
-        .welcome p {
-            color: #6b7280;
-            line-height: 1.5;
-        }
+        .welcome { margin-bottom: 24px; }
+        .welcome h2 { margin: 0 0 8px; }
+        .welcome p { color: #6b7280; line-height: 1.5; }
 
         .menu {
             display: grid;
@@ -120,13 +102,8 @@
             box-shadow: 0 2px 9px rgba(0, 0, 0, 0.04);
         }
 
-        .panel.active {
-            display: block;
-        }
-
-        .panel h2 {
-            margin: 0 0 8px;
-        }
+        .panel.active { display: block; }
+        .panel h2 { margin: 0 0 8px; }
 
         .panel-description {
             color: #6b7280;
@@ -157,9 +134,7 @@
             margin: 16px 0 7px;
         }
 
-        input,
-        select,
-        textarea {
+        input, select, textarea {
             width: 100%;
             padding: 12px;
             border: 1px solid #d1d5db;
@@ -169,17 +144,12 @@
             color: #1f2937;
         }
 
-        input:focus,
-        select:focus,
-        textarea:focus {
+        input:focus, select:focus, textarea:focus {
             outline: 2px solid #bfdbfe;
             border-color: #2563eb;
         }
 
-        textarea {
-            min-height: 125px;
-            resize: vertical;
-        }
+        textarea { min-height: 125px; resize: vertical; }
 
         .form-grid {
             display: grid;
@@ -208,10 +178,26 @@
             font-weight: bold;
         }
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
+        .danger-button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 13px;
+            cursor: pointer;
+            font-weight: bold;
         }
+
+        .danger-button:hover { background: #b91c1c; }
+
+        .record-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .message {
             display: none;
@@ -222,23 +208,9 @@
             overflow-wrap: anywhere;
         }
 
-        .message.success {
-            display: block;
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .message.error {
-            display: block;
-            background: #fef2f2;
-            color: #b91c1c;
-        }
-
-        .message.info {
-            display: block;
-            background: #eff6ff;
-            color: #1d4ed8;
-        }
+        .message.success { display: block; background: #dcfce7; color: #166534; }
+        .message.error { display: block; background: #fef2f2; color: #b91c1c; }
+        .message.info { display: block; background: #eff6ff; color: #1d4ed8; }
 
         .table-wrapper {
             width: 100%;
@@ -253,8 +225,7 @@
             min-width: 550px;
         }
 
-        th,
-        td {
+        th, td {
             padding: 13px 14px;
             text-align: left;
             border-bottom: 1px solid #e5e7eb;
@@ -262,19 +233,10 @@
             overflow-wrap: anywhere;
         }
 
-        th {
-            background: #f9fafb;
-            font-weight: bold;
-        }
+        th { background: #f9fafb; font-weight: bold; }
+        tr:last-child td { border-bottom: none; }
 
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        .record-list {
-            display: grid;
-            gap: 13px;
-        }
+        .record-list { display: grid; gap: 13px; }
 
         .record-card {
             border: 1px solid #e5e7eb;
@@ -296,10 +258,7 @@
             overflow-wrap: anywhere;
         }
 
-        .record-date {
-            color: #6b7280;
-            font-size: 12px;
-        }
+        .record-date { color: #6b7280; font-size: 12px; }
 
         .empty-state {
             padding: 20px;
@@ -320,907 +279,761 @@
         }
 
         @media (max-width: 750px) {
-            .menu {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+            .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
 
         @media (max-width: 500px) {
-            header h1 {
-                font-size: 19px;
-            }
-
-            .header-inner {
-                align-items: flex-start;
-            }
-
-            .menu {
-                grid-template-columns: 1fr;
-            }
-
-            .panel {
-                padding: 18px 15px;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .toolbar {
-                align-items: stretch;
-            }
-
-            .toolbar-left {
-                width: 100%;
-            }
-
-            .toolbar-left input,
-            .toolbar-left select {
-                width: 100%;
-            }
+            header h1 { font-size: 19px; }
+            .header-inner { align-items: flex-start; }
+            .menu { grid-template-columns: 1fr; }
+            .panel { padding: 18px 15px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .toolbar { align-items: stretch; }
+            .toolbar-left { width: 100%; }
+            .toolbar-left input, .toolbar-left select { width: 100%; }
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <div class="header-inner">
-            <div>
-                <h1>Schedule Admin</h1>
-                <p>Residence Voting Management</p>
-            </div>
-
-            <button class="logout-button" id="logoutButton" type="button">
-                Logout
-            </button>
+<header>
+    <div class="header-inner">
+        <div>
+            <h1>Schedule Admin</h1>
+            <p>Residence Voting Management</p>
         </div>
-    </header>
+        <button class="logout-button" id="logoutButton" type="button">Logout</button>
+    </div>
+</header>
 
-    <main>
-        <section class="welcome">
-            <h2>Admin Dashboard</h2>
-            <p>
-                Manage registered students, drivers, transport schedules,
-                announcements and residence complaints.
-            </p>
-        </section>
+<main>
+    <section class="welcome">
+        <h2>Admin Dashboard</h2>
+        <p>Manage registered students, drivers, transport schedules, announcements and residence complaints.</p>
+    </section>
 
-        <section class="menu" aria-label="Admin dashboard menu">
-            <button class="menu-button" type="button"
-                    data-panel="studentsPanel">
-                <strong>Registered Students</strong>
-                <span>View student accounts registered on the system.</span>
-            </button>
+    <section class="menu" aria-label="Admin dashboard menu">
+        <button class="menu-button" type="button" data-panel="studentsPanel">
+            <strong>Registered Students</strong>
+            <span>View and manage student accounts.</span>
+        </button>
+        <button class="menu-button" type="button" data-panel="driverPanel">
+            <strong>Create Driver Account</strong>
+            <span>Create a driver login account.</span>
+        </button>
+        <button class="menu-button" type="button" data-panel="schedulePanel">
+            <strong>Transport Schedule</strong>
+            <span>View student transport votes for a selected date.</span>
+        </button>
+        <button class="menu-button" type="button" data-panel="announcementsPanel">
+            <strong>Announcements</strong>
+            <span>Publish and manage residence announcements.</span>
+        </button>
+        <button class="menu-button" type="button" data-panel="complaintsPanel">
+            <strong>Complaints &amp; Support</strong>
+            <span>Review complaints submitted by students.</span>
+        </button>
+    </section>
 
-            <button class="menu-button" type="button"
-                    data-panel="driverPanel">
-                <strong>Create Driver Account</strong>
-                <span>Create a driver login account.</span>
-            </button>
+    <div id="globalMessage" class="message" role="status" aria-live="polite"></div>
 
-            <button class="menu-button" type="button"
-                    data-panel="schedulePanel">
-                <strong>Transport Schedule</strong>
-                <span>View student transport votes for a selected date.</span>
-            </button>
+    <!-- REGISTERED STUDENTS -->
+    <section class="panel" id="studentsPanel">
+        <h2>Registered Students</h2>
+        <p class="panel-description">View and manage student accounts registered on the platform.</p>
 
-            <button class="menu-button" type="button"
-                    data-panel="announcementsPanel">
-                <strong>Announcements</strong>
-                <span>Publish and review residence announcements.</span>
-            </button>
-
-            <button class="menu-button" type="button"
-                    data-panel="complaintsPanel">
-                <strong>Complaints &amp; Support</strong>
-                <span>Review complaints submitted by students.</span>
-            </button>
-        </section>
-
-        <div id="globalMessage" class="message" role="status"
-             aria-live="polite"></div>
-
-        <!-- REGISTERED STUDENTS -->
-        <section class="panel" id="studentsPanel">
-            <h2>Registered Students</h2>
-            <p class="panel-description">
-                View the student accounts registered on the platform.
-            </p>
-
-            <div class="toolbar">
-                <span id="studentCount">Loading students...</span>
-                <button class="secondary-button" id="refreshStudents"
-                        type="button">Refresh</button>
+        <div class="toolbar">
+            <span id="studentCount">Loading students...</span>
+            <div class="toolbar-left">
+                <button class="secondary-button" id="refreshStudents" type="button">Refresh</button>
+                <button class="danger-button" id="clearAllStudentsButton" type="button">Delete All Students</button>
             </div>
+        </div>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Student ID</th>
-                        </tr>
-                    </thead>
-                    <tbody id="studentsTable">
-                        <tr>
-                            <td>Loading...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>Student ID</th><th>Action</th></tr>
+                </thead>
+                <tbody id="studentsTable">
+                    <tr><td colspan="2">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="studentsMessage" class="message" role="status" aria-live="polite"></div>
+    </section>
 
-            <div id="studentsMessage" class="message"
-                 role="status" aria-live="polite"></div>
-        </section>
+    <!-- CREATE DRIVER -->
+    <section class="panel" id="driverPanel">
+        <h2>Create Driver Account</h2>
+        <p class="panel-description">Create an account for an authorised residence transport driver.</p>
 
-        <!-- CREATE DRIVER -->
-        <section class="panel" id="driverPanel">
-            <h2>Create Driver Account</h2>
-            <p class="panel-description">
-                Create an account for an authorised residence transport driver.
-            </p>
-
-            <form id="driverForm">
-                <div class="form-grid">
-                    <div>
-                        <label for="driverId">Driver ID</label>
-                        <input id="driverId" name="driverId"
-                               type="text" maxlength="100"
-                               autocomplete="off" required>
-                    </div>
-
-                    <div>
-                        <label for="driverPassword">Password</label>
-                        <input id="driverPassword" name="password"
-                               type="password" minlength="12"
-                               autocomplete="new-password" required>
-                    </div>
-
-                    <div>
-                        <label for="confirmDriverPassword">
-                            Confirm Password
-                        </label>
-                        <input id="confirmDriverPassword"
-                               name="confirmPassword"
-                               type="password" minlength="12"
-                               autocomplete="new-password" required>
-                    </div>
+        <form id="driverForm">
+            <div class="form-grid">
+                <div>
+                    <label for="driverId">Driver ID</label>
+                    <input id="driverId" name="driverId" type="text" maxlength="100" autocomplete="off" required>
                 </div>
-
-                <button class="primary-button" id="createDriverButton"
-                        type="submit">Create Driver Account</button>
-
-                <div id="driverMessage" class="message"
-                     role="status" aria-live="polite"></div>
-            </form>
-        </section>
-
-        <!-- TRANSPORT SCHEDULE -->
-        <section class="panel" id="schedulePanel">
-            <h2>Transport Schedule</h2>
-            <p class="panel-description">
-                View student votes for a specific transport date.
-            </p>
-
-            <div class="toolbar">
-                <div class="toolbar-left">
-                    <label for="scheduleDate">Select Date</label>
-                    <input id="scheduleDate" type="date" required>
+                <div>
+                    <label for="driverPassword">Password</label>
+                    <input id="driverPassword" name="password" type="password" minlength="12" autocomplete="new-password" required>
                 </div>
-
-                <button class="secondary-button" id="loadScheduleButton"
-                        type="button">Load Schedule</button>
-            </div>
-
-            <div id="scheduleSummary" class="empty-state">
-                Select a date to view the transport schedule.
-            </div>
-
-            <div class="table-wrapper" style="margin-top: 18px;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Student ID</th>
-                            <th>Period</th>
-                            <th>Time</th>
-                            <th>Pickup Location</th>
-                        </tr>
-                    </thead>
-                    <tbody id="scheduleTable">
-                        <tr>
-                            <td colspan="4">Select a date to load votes.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div id="scheduleMessage" class="message"
-                 role="status" aria-live="polite"></div>
-        </section>
-
-        <!-- ANNOUNCEMENTS -->
-        <section class="panel" id="announcementsPanel">
-            <h2>Announcements</h2>
-            <p class="panel-description">
-                Publish updates that logged-in students can view on their
-                Announcements and Notifications pages.
-            </p>
-
-            <form id="announcementForm">
-                <label for="announcementTitle">Announcement Title</label>
-                <input id="announcementTitle" name="title"
-                       type="text" maxlength="150" required>
-
-                <label for="announcementMessage">Announcement Message</label>
-                <textarea id="announcementMessage" name="message"
-                          maxlength="5000" required></textarea>
-
-                <button class="primary-button" id="publishButton"
-                        type="submit">Publish Announcement</button>
-
-                <div id="announcementMessageBox" class="message"
-                     role="status" aria-live="polite"></div>
-            </form>
-
-            <hr style="border: 0; border-top: 1px solid #e5e7eb;
-                       margin: 26px 0;">
-
-            <div class="toolbar">
-                <h3 style="margin: 0;">Published Announcements</h3>
-                <button class="secondary-button" id="refreshAnnouncements"
-                        type="button">Refresh</button>
-            </div>
-
-            <div id="announcementsList" class="record-list">
-                <div class="empty-state">Loading announcements...</div>
-            </div>
-        </section>
-
-        <!-- COMPLAINTS -->
-        <section class="panel" id="complaintsPanel">
-            <h2>Complaints &amp; Support</h2>
-            <p class="panel-description">
-                Review residence complaints submitted by students.
-            </p>
-
-            <div class="toolbar">
-                <span id="complaintCount">Complaints not loaded yet.</span>
-                <button class="secondary-button" id="refreshComplaints"
-                        type="button">Refresh</button>
-            </div>
-
-            <div id="complaintsList" class="record-list">
-                <div class="empty-state">
-                    Open this section to load student complaints.
+                <div>
+                    <label for="confirmDriverPassword">Confirm Password</label>
+                    <input id="confirmDriverPassword" name="confirmPassword" type="password" minlength="12" autocomplete="new-password" required>
                 </div>
             </div>
-        </section>
-    </main>
+            <button class="primary-button" id="createDriverButton" type="submit">Create Driver Account</button>
+            <div id="driverMessage" class="message" role="status" aria-live="polite"></div>
+        </form>
+    </section>
 
-    <script>
-        const panels = document.querySelectorAll(".panel");
-        const globalMessage = document.getElementById("globalMessage");
+    <!-- TRANSPORT SCHEDULE -->
+    <section class="panel" id="schedulePanel">
+        <h2>Transport Schedule</h2>
+        <p class="panel-description">View student votes for a specific transport date.</p>
 
-        function showPanel(panelId) {
-            panels.forEach(function (panel) {
-                panel.classList.toggle("active", panel.id === panelId);
-            });
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <label for="scheduleDate">Select Date</label>
+                <input id="scheduleDate" type="date" required>
+            </div>
+            <button class="secondary-button" id="loadScheduleButton" type="button">Load Schedule</button>
+        </div>
 
-            globalMessage.className = "message";
-            globalMessage.textContent = "";
+        <div id="scheduleSummary" class="empty-state">Select a date to view the transport schedule.</div>
 
-            if (panelId === "studentsPanel") {
-                loadStudents();
-            } else if (panelId === "schedulePanel") {
-                loadSchedule();
-            } else if (panelId === "announcementsPanel") {
-                loadAnnouncements();
-            } else if (panelId === "complaintsPanel") {
-                loadComplaints();
-            }
-        }
+        <div class="table-wrapper" style="margin-top:18px;">
+            <table>
+                <thead>
+                    <tr><th>Student ID</th><th>Period</th><th>Time</th><th>Pickup Location</th></tr>
+                </thead>
+                <tbody id="scheduleTable">
+                    <tr><td colspan="4">Select a date to load votes.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="scheduleMessage" class="message" role="status" aria-live="polite"></div>
+    </section>
 
-        document.querySelectorAll("[data-panel]").forEach(function (button) {
-            button.addEventListener("click", function () {
-                showPanel(button.dataset.panel);
-            });
+    <!-- ANNOUNCEMENTS -->
+    <section class="panel" id="announcementsPanel">
+        <h2>Announcements</h2>
+        <p class="panel-description">Publish updates that logged-in students can view on their Announcements and Notifications pages.</p>
+
+        <form id="announcementForm">
+            <label for="announcementTitle">Announcement Title</label>
+            <input id="announcementTitle" name="title" type="text" maxlength="150" required>
+
+            <label for="announcementMessage">Announcement Message</label>
+            <textarea id="announcementMessage" name="message" maxlength="5000" required></textarea>
+
+            <button class="primary-button" id="publishButton" type="submit">Publish Announcement</button>
+            <div id="announcementMessageBox" class="message" role="status" aria-live="polite"></div>
+        </form>
+
+        <hr style="border:0;border-top:1px solid #e5e7eb;margin:26px 0;">
+
+        <div class="toolbar">
+            <h3 style="margin:0;">Published Announcements</h3>
+            <div class="toolbar-left">
+                <button class="secondary-button" id="refreshAnnouncements" type="button">Refresh</button>
+                <button class="danger-button" id="clearAllAnnouncementsButton" type="button">Delete All Announcements</button>
+            </div>
+        </div>
+
+        <div id="announcementsList" class="record-list">
+            <div class="empty-state">Loading announcements...</div>
+        </div>
+    </section>
+
+    <!-- COMPLAINTS -->
+    <section class="panel" id="complaintsPanel">
+        <h2>Complaints &amp; Support</h2>
+        <p class="panel-description">Review residence complaints submitted by students.</p>
+
+        <div class="toolbar">
+            <span id="complaintCount">Complaints not loaded yet.</span>
+            <button class="secondary-button" id="refreshComplaints" type="button">Refresh</button>
+        </div>
+
+        <div id="complaintsList" class="record-list">
+            <div class="empty-state">Open this section to load student complaints.</div>
+        </div>
+    </section>
+</main>
+
+<script>
+    const panels = document.querySelectorAll(".panel");
+    const globalMessage = document.getElementById("globalMessage");
+
+    function showPanel(panelId) {
+        panels.forEach(function(panel) {
+            panel.classList.toggle("active", panel.id === panelId);
         });
 
-        function showSectionMessage(elementId, text, type) {
-            const element = document.getElementById(elementId);
-            element.className = "message " + (type || "info");
-            element.textContent = text;
+        globalMessage.className = "message";
+        globalMessage.textContent = "";
+
+        if (panelId === "studentsPanel") loadStudents();
+        else if (panelId === "schedulePanel") loadSchedule();
+        else if (panelId === "announcementsPanel") loadAnnouncements();
+        else if (panelId === "complaintsPanel") loadComplaints();
+    }
+
+    document.querySelectorAll("[data-panel]").forEach(function(button) {
+        button.addEventListener("click", function() {
+            showPanel(button.dataset.panel);
+        });
+    });
+
+    function showSectionMessage(elementId, text, type) {
+        const element = document.getElementById(elementId);
+        element.className = "message " + (type || "info");
+        element.textContent = text;
+    }
+
+    async function readResponse(response) {
+        const text = await response.text();
+        if (!text) return {};
+        try { return JSON.parse(text); }
+        catch (error) { return { message: text }; }
+    }
+
+    function errorMessage(data, fallback) {
+        if (data && data.detail) return data.detail;
+        if (data && data.message) return data.message;
+        return fallback;
+    }
+
+    async function handleAccessFailure(response) {
+        if (response.status === 401 || response.status === 403) {
+            globalMessage.className = "message error";
+            globalMessage.textContent =
+                "Your administrator session is missing or expired. Please log in again.";
+            return true;
+        }
+        return false;
+    }
+
+    async function adminRequest(url, options) {
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            ...options,
+            headers: {
+                "Accept": "application/json",
+                ...(options && options.headers ? options.headers : {})
+            }
+        });
+
+        if (await handleAccessFailure(response)) {
+            throw new Error("Administrator access is required. Please log in again.");
         }
 
-        async function readResponse(response) {
-            const text = await response.text();
-
-            if (!text) {
-                return {};
-            }
-
-            try {
-                return JSON.parse(text);
-            } catch (error) {
-                return { message: text };
-            }
+        const data = await readResponse(response);
+        if (!response.ok) {
+            throw new Error(errorMessage(data, "The request failed."));
         }
+        return data;
+    }
 
-        function errorMessage(data, fallback) {
-            if (data && data.detail) {
-                return data.detail;
-            }
+    // STUDENTS
 
-            if (data && data.message) {
-                return data.message;
-            }
+    async function loadStudents() {
+        const tbody = document.getElementById("studentsTable");
+        const count = document.getElementById("studentCount");
+        tbody.replaceChildren();
 
-            return fallback;
-        }
+        const loadingRow = document.createElement("tr");
+        const loadingCell = document.createElement("td");
+        loadingCell.colSpan = 2;
+        loadingCell.textContent = "Loading students...";
+        loadingRow.appendChild(loadingCell);
+        tbody.appendChild(loadingRow);
 
-        async function handleAccessFailure(response) {
-            if (response.status === 401 || response.status === 403) {
-                globalMessage.className = "message error";
-                globalMessage.textContent =
-                    "Your administrator session is missing or expired. " +
-                    "Please log in again.";
-
-                return true;
-            }
-
-            return false;
-        }
-
-        // REGISTERED STUDENTS
-
-        async function loadStudents() {
-            const tbody = document.getElementById("studentsTable");
-            const count = document.getElementById("studentCount");
+        try {
+            const data = await adminRequest("/api/admin/users");
+            const students = Array.isArray(data) ? data :
+                (Array.isArray(data.users) ? data.users : []);
 
             tbody.replaceChildren();
+            count.textContent = students.length +
+                (students.length === 1 ? " registered student" : " registered students");
 
-            const loadingRow = document.createElement("tr");
-            const loadingCell = document.createElement("td");
-            loadingCell.textContent = "Loading students...";
-            loadingRow.appendChild(loadingCell);
-            tbody.appendChild(loadingRow);
-
-            try {
-                const response = await fetch("/api/admin/users", {
-                    credentials: "same-origin",
-                    headers: { "Accept": "application/json" }
-                });
-
-                if (await handleAccessFailure(response)) {
-                    count.textContent = "Access required";
-                    tbody.replaceChildren();
-                    return;
-                }
-
-                const data = await readResponse(response);
-
-                if (!response.ok) {
-                    throw new Error(errorMessage(
-                        data, "Could not load registered students."
-                    ));
-                }
-
-                const students = Array.isArray(data)
-                    ? data
-                    : Array.isArray(data.users)
-                        ? data.users
-                        : [];
-
-                tbody.replaceChildren();
-
-                count.textContent = students.length +
-                    (students.length === 1
-                        ? " registered student"
-                        : " registered students");
-
-                if (students.length === 0) {
-                    const row = document.createElement("tr");
-                    const cell = document.createElement("td");
-                    cell.textContent = "No students found.";
-                    row.appendChild(cell);
-                    tbody.appendChild(row);
-                    return;
-                }
-
-                students.forEach(function (student) {
-                    const row = document.createElement("tr");
-                    const cell = document.createElement("td");
-
-                    cell.textContent =
-                        student.studentId ||
-                        student.id ||
-                        student.username ||
-                        "ID unavailable";
-
-                    row.appendChild(cell);
-                    tbody.appendChild(row);
-                });
-
-            } catch (error) {
-                count.textContent = "Unable to load students";
-                tbody.replaceChildren();
-
+            if (students.length === 0) {
                 const row = document.createElement("tr");
                 const cell = document.createElement("td");
-                cell.textContent = error.message;
+                cell.colSpan = 2;
+                cell.textContent = "No students found.";
                 row.appendChild(cell);
                 tbody.appendChild(row);
-            }
-        }
-
-        document.getElementById("refreshStudents")
-            .addEventListener("click", loadStudents);
-
-        // CREATE DRIVER ACCOUNT
-
-        document.getElementById("driverForm")
-            .addEventListener("submit", async function (event) {
-                event.preventDefault();
-
-                const form = event.currentTarget;
-                const button = document.getElementById("createDriverButton");
-                const password = document.getElementById("driverPassword").value;
-                const confirmPassword =
-                    document.getElementById("confirmDriverPassword").value;
-
-                if (password.length < 12) {
-                    showSectionMessage(
-                        "driverMessage",
-                        "The password must contain at least 12 characters.",
-                        "error"
-                    );
-                    return;
-                }
-
-                if (password !== confirmPassword) {
-                    showSectionMessage(
-                        "driverMessage",
-                        "The passwords do not match.",
-                        "error"
-                    );
-                    return;
-                }
-
-                button.disabled = true;
-                button.textContent = "Creating account...";
-
-                try {
-                    const response = await fetch("/api/admin/drivers", {
-                        method: "POST",
-                        credentials: "same-origin",
-                        headers: {
-                            "Content-Type":
-                                "application/x-www-form-urlencoded;charset=UTF-8",
-                            "Accept": "application/json"
-                        },
-                        body: new URLSearchParams(
-                            new FormData(form)
-                        ).toString()
-                    });
-
-                    if (await handleAccessFailure(response)) {
-                        return;
-                    }
-
-                    const data = await readResponse(response);
-
-                    if (!response.ok) {
-                        throw new Error(errorMessage(
-                            data, "Could not create the driver account."
-                        ));
-                    }
-
-                    showSectionMessage(
-                        "driverMessage",
-                        errorMessage(data, "Driver account created successfully."),
-                        "success"
-                    );
-
-                    form.reset();
-
-                } catch (error) {
-                    showSectionMessage(
-                        "driverMessage", error.message, "error"
-                    );
-                } finally {
-                    button.disabled = false;
-                    button.textContent = "Create Driver Account";
-                }
-            });
-
-        // TRANSPORT SCHEDULE
-
-        async function loadSchedule() {
-            const date = document.getElementById("scheduleDate").value;
-            const tbody = document.getElementById("scheduleTable");
-            const summary = document.getElementById("scheduleSummary");
-
-            if (!date) {
-                summary.textContent = "Please select a date first.";
                 return;
             }
 
+            students.forEach(function(student) {
+                const studentId = student.studentId || student.id || student.username;
+                const row = document.createElement("tr");
+                const idCell = document.createElement("td");
+                const actionCell = document.createElement("td");
+
+                idCell.textContent = studentId || "ID unavailable";
+
+                if (studentId) {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "danger-button";
+                    button.textContent = "Delete";
+                    button.addEventListener("click", function() {
+                        deleteStudent(studentId, button);
+                    });
+                    actionCell.appendChild(button);
+                } else {
+                    actionCell.textContent = "Unavailable";
+                }
+
+                row.appendChild(idCell);
+                row.appendChild(actionCell);
+                tbody.appendChild(row);
+            });
+        } catch (error) {
+            count.textContent = "Unable to load students";
             tbody.replaceChildren();
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 2;
+            cell.textContent = error.message;
+            row.appendChild(cell);
+            tbody.appendChild(row);
+        }
+    }
 
-            const loadingRow = document.createElement("tr");
-            const loadingCell = document.createElement("td");
-            loadingCell.colSpan = 4;
-            loadingCell.textContent = "Loading schedule...";
-            loadingRow.appendChild(loadingCell);
-            tbody.appendChild(loadingRow);
+    document.getElementById("refreshStudents").addEventListener("click", loadStudents);
 
-            try {
-                const response = await fetch(
-                    "/api/admin/votes?date=" + encodeURIComponent(date),
-                    {
-                        credentials: "same-origin",
-                        headers: { "Accept": "application/json" }
-                    }
-                );
+    async function deleteStudent(studentId, button) {
+        if (!window.confirm(
+            "Delete student " + studentId + "?\n\nTheir associated transport votes will also be deleted."
+        )) return;
 
-                if (await handleAccessFailure(response)) {
-                    summary.textContent = "Administrator access required.";
-                    tbody.replaceChildren();
-                    return;
-                }
+        button.disabled = true;
+        try {
+            const data = await adminRequest(
+                "/api/admin/users/" + encodeURIComponent(studentId),
+                { method: "DELETE" }
+            );
+            showSectionMessage(
+                "studentsMessage",
+                errorMessage(data, "Student deleted successfully."),
+                "success"
+            );
+            await loadStudents();
+        } catch (error) {
+            showSectionMessage("studentsMessage", error.message, "error");
+        } finally {
+            button.disabled = false;
+        }
+    }
 
-                const data = await readResponse(response);
+    document.getElementById("clearAllStudentsButton").addEventListener("click", async function() {
+        if (!window.confirm(
+            "WARNING: This will permanently delete ALL student accounts and their transport votes. Continue?"
+        )) return;
 
-                if (!response.ok) {
-                    throw new Error(errorMessage(
-                        data, "Could not load the transport schedule."
-                    ));
-                }
+        const confirmation = window.prompt('Type CLEAR ALL STUDENTS to confirm:');
+        if (confirmation !== "CLEAR ALL STUDENTS") {
+            showSectionMessage("studentsMessage", "Deletion cancelled. Confirmation did not match.", "info");
+            return;
+        }
 
-                const votes = Array.isArray(data)
-                    ? data
-                    : Array.isArray(data.votes)
-                        ? data.votes
-                        : [];
+        const button = this;
+        button.disabled = true;
 
-                tbody.replaceChildren();
+        try {
+            const data = await adminRequest(
+                "/api/admin/users?confirm=CLEAR_ALL_STUDENTS",
+                { method: "DELETE" }
+            );
+            showSectionMessage(
+                "studentsMessage",
+                errorMessage(data, "All student accounts have been deleted."),
+                "success"
+            );
+            await loadStudents();
+        } catch (error) {
+            showSectionMessage("studentsMessage", error.message, "error");
+        } finally {
+            button.disabled = false;
+        }
+    });
 
-                const periodCounts = {
-                    Morning: 0,
-                    Afternoon: 0,
-                    Evening: 0
-                };
+    // CREATE DRIVER ACCOUNT
 
-                votes.forEach(function (vote) {
-                    const period = vote.period || "Other";
+    document.getElementById("driverForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const button = document.getElementById("createDriverButton");
+        const password = document.getElementById("driverPassword").value;
+        const confirmPassword = document.getElementById("confirmDriverPassword").value;
 
-                    if (Object.prototype.hasOwnProperty.call(
-                        periodCounts, period
-                    )) {
-                        periodCounts[period]++;
-                    }
-                });
+        if (password.length < 12) {
+            showSectionMessage("driverMessage", "The password must contain at least 12 characters.", "error");
+            return;
+        }
+        if (password !== confirmPassword) {
+            showSectionMessage("driverMessage", "The passwords do not match.", "error");
+            return;
+        }
 
-                summary.textContent =
-                    "Date: " + date +
-                    " | Total passengers: " + votes.length +
-                    " | Morning: " + periodCounts.Morning +
-                    " | Afternoon: " + periodCounts.Afternoon +
-                    " | Evening: " + periodCounts.Evening;
+        button.disabled = true;
+        button.textContent = "Creating account...";
 
-                if (votes.length === 0) {
-                    const row = document.createElement("tr");
+        try {
+            const body = new URLSearchParams(new FormData(form)).toString();
+            const data = await adminRequest("/api/admin/drivers", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+                body: body
+            });
+
+            showSectionMessage(
+                "driverMessage",
+                errorMessage(data, "Driver account created successfully."),
+                "success"
+            );
+            form.reset();
+        } catch (error) {
+            showSectionMessage("driverMessage", error.message, "error");
+        } finally {
+            button.disabled = false;
+            button.textContent = "Create Driver Account";
+        }
+    });
+
+    // TRANSPORT SCHEDULE
+
+    async function loadSchedule() {
+        const date = document.getElementById("scheduleDate").value;
+        const tbody = document.getElementById("scheduleTable");
+        const summary = document.getElementById("scheduleSummary");
+
+        if (!date) {
+            summary.textContent = "Please select a date first.";
+            return;
+        }
+
+        tbody.replaceChildren();
+        const loadingRow = document.createElement("tr");
+        const loadingCell = document.createElement("td");
+        loadingCell.colSpan = 4;
+        loadingCell.textContent = "Loading schedule...";
+        loadingRow.appendChild(loadingCell);
+        tbody.appendChild(loadingRow);
+
+        try {
+            const data = await adminRequest(
+                "/api/admin/votes?date=" + encodeURIComponent(date)
+            );
+            const votes = Array.isArray(data) ? data :
+                (Array.isArray(data.votes) ? data.votes : []);
+
+            tbody.replaceChildren();
+            const counts = { Morning: 0, Afternoon: 0, Evening: 0 };
+
+            votes.forEach(function(vote) {
+                const period = vote.period || "Other";
+                if (Object.prototype.hasOwnProperty.call(counts, period)) counts[period]++;
+            });
+
+            summary.textContent = "Date: " + date +
+                " | Total passengers: " + votes.length +
+                " | Morning: " + counts.Morning +
+                " | Afternoon: " + counts.Afternoon +
+                " | Evening: " + counts.Evening;
+
+            if (votes.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 4;
+                cell.textContent = "No votes found for this date.";
+                row.appendChild(cell);
+                tbody.appendChild(row);
+                return;
+            }
+
+            votes.forEach(function(vote) {
+                const row = document.createElement("tr");
+                [
+                    vote.studentId || vote.student_id || "Unavailable",
+                    vote.period || "—",
+                    vote.time || "—",
+                    vote.pickupLocation || vote.pickup_location || "—"
+                ].forEach(function(value) {
                     const cell = document.createElement("td");
-                    cell.colSpan = 4;
-                    cell.textContent = "No votes found for this date.";
+                    cell.textContent = value;
                     row.appendChild(cell);
-                    tbody.appendChild(row);
-                    return;
-                }
-
-                votes.forEach(function (vote) {
-                    const row = document.createElement("tr");
-
-                    [
-                        vote.studentId || vote.student_id || "Unavailable",
-                        vote.period || "—",
-                        vote.time || "—",
-                        vote.pickupLocation || vote.pickup_location || "—"
-                    ].forEach(function (value) {
-                        const cell = document.createElement("td");
-                        cell.textContent = value;
-                        row.appendChild(cell);
-                    });
-
-                    tbody.appendChild(row);
                 });
-
-            } catch (error) {
-                summary.textContent = error.message;
-                tbody.replaceChildren();
-            }
+                tbody.appendChild(row);
+            });
+        } catch (error) {
+            summary.textContent = error.message;
+            tbody.replaceChildren();
         }
+    }
 
-        document.getElementById("loadScheduleButton")
-            .addEventListener("click", loadSchedule);
+    document.getElementById("loadScheduleButton").addEventListener("click", loadSchedule);
+    document.getElementById("scheduleDate").value = new Date().toLocaleDateString("en-CA");
 
-        document.getElementById("scheduleDate").value =
-            new Date().toLocaleDateString("en-CA");
+    // ANNOUNCEMENTS
 
-        // ANNOUNCEMENTS
+    async function loadAnnouncements() {
+        const list = document.getElementById("announcementsList");
+        list.replaceChildren();
 
-        async function loadAnnouncements() {
-            const list = document.getElementById("announcementsList");
+        const loading = document.createElement("div");
+        loading.className = "empty-state";
+        loading.textContent = "Loading announcements...";
+        list.appendChild(loading);
+
+        try {
+            const data = await adminRequest("/api/announcements");
+            const announcements = Array.isArray(data) ? data : [];
             list.replaceChildren();
 
-            const loading = document.createElement("div");
-            loading.className = "empty-state";
-            loading.textContent = "Loading announcements...";
-            list.appendChild(loading);
-
-            try {
-                const response = await fetch("/api/announcements", {
-                    credentials: "same-origin",
-                    headers: { "Accept": "application/json" }
-                });
-
-                if (await handleAccessFailure(response)) {
-                    list.replaceChildren();
-                    return;
-                }
-
-                const data = await readResponse(response);
-
-                if (!response.ok) {
-                    throw new Error(errorMessage(
-                        data, "Could not load announcements."
-                    ));
-                }
-
-                const announcements = Array.isArray(data) ? data : [];
-
-                list.replaceChildren();
-
-                if (announcements.length === 0) {
-                    const empty = document.createElement("div");
-                    empty.className = "empty-state";
-                    empty.textContent = "No announcements have been published yet.";
-                    list.appendChild(empty);
-                    return;
-                }
-
-                announcements.forEach(function (announcement) {
-                    const card = document.createElement("article");
-                    card.className = "record-card";
-
-                    const title = document.createElement("h3");
-                    title.textContent = announcement.title || "Announcement";
-
-                    const message = document.createElement("p");
-                    message.textContent = announcement.message || "";
-
-                    const date = document.createElement("div");
-                    date.className = "record-date";
-                    date.textContent =
-                        "Published: " + (announcement.createdAt || "Date unavailable");
-
-                    card.appendChild(title);
-                    card.appendChild(message);
-                    card.appendChild(date);
-                    list.appendChild(card);
-                });
-
-            } catch (error) {
-                list.replaceChildren();
-
-                const message = document.createElement("div");
-                message.className = "empty-state";
-                message.textContent = error.message;
-                list.appendChild(message);
+            if (announcements.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+                empty.textContent = "No announcements have been published yet.";
+                list.appendChild(empty);
+                return;
             }
-        }
 
-        document.getElementById("announcementForm")
-            .addEventListener("submit", async function (event) {
-                event.preventDefault();
+            announcements.forEach(function(announcement) {
+                const card = document.createElement("article");
+                card.className = "record-card";
 
-                const form = event.currentTarget;
-                const button = document.getElementById("publishButton");
+                const title = document.createElement("h3");
+                title.textContent = announcement.title || "Announcement";
 
-                button.disabled = true;
-                button.textContent = "Publishing...";
+                const message = document.createElement("p");
+                message.textContent = announcement.message || "";
 
-                try {
-                    const response = await fetch("/api/admin/announcements", {
-                        method: "POST",
-                        credentials: "same-origin",
-                        headers: {
-                            "Content-Type":
-                                "application/x-www-form-urlencoded;charset=UTF-8",
-                            "Accept": "application/json"
-                        },
-                        body: new URLSearchParams(
-                            new FormData(form)
-                        ).toString()
+                const date = document.createElement("div");
+                date.className = "record-date";
+                date.textContent = "Published: " + (announcement.createdAt || "Date unavailable");
+
+                card.appendChild(title);
+                card.appendChild(message);
+                card.appendChild(date);
+
+                if (announcement.id !== undefined && announcement.id !== null) {
+                    const actions = document.createElement("div");
+                    actions.className = "record-actions";
+
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "danger-button";
+                    button.textContent = "Delete";
+                    button.addEventListener("click", function() {
+                        deleteAnnouncement(announcement.id, button);
                     });
 
-                    if (await handleAccessFailure(response)) {
-                        return;
-                    }
-
-                    const data = await readResponse(response);
-
-                    if (!response.ok) {
-                        throw new Error(errorMessage(
-                            data, "Could not publish the announcement."
-                        ));
-                    }
-
-                    showSectionMessage(
-                        "announcementMessageBox",
-                        errorMessage(data, "Announcement published successfully."),
-                        "success"
-                    );
-
-                    form.reset();
-                    await loadAnnouncements();
-
-                } catch (error) {
-                    showSectionMessage(
-                        "announcementMessageBox", error.message, "error"
-                    );
-                } finally {
-                    button.disabled = false;
-                    button.textContent = "Publish Announcement";
+                    actions.appendChild(button);
+                    card.appendChild(actions);
                 }
+
+                list.appendChild(card);
+            });
+        } catch (error) {
+            list.replaceChildren();
+            const message = document.createElement("div");
+            message.className = "empty-state";
+            message.textContent = error.message;
+            list.appendChild(message);
+        }
+    }
+
+    document.getElementById("refreshAnnouncements").addEventListener("click", loadAnnouncements);
+
+    async function deleteAnnouncement(id, button) {
+        if (!window.confirm("Delete this announcement permanently?")) return;
+
+        button.disabled = true;
+        try {
+            const data = await adminRequest(
+                "/api/admin/announcements/" + encodeURIComponent(id),
+                { method: "DELETE" }
+            );
+            showSectionMessage(
+                "announcementMessageBox",
+                errorMessage(data, "Announcement deleted successfully."),
+                "success"
+            );
+            await loadAnnouncements();
+        } catch (error) {
+            showSectionMessage("announcementMessageBox", error.message, "error");
+        } finally {
+            button.disabled = false;
+        }
+    }
+
+    document.getElementById("clearAllAnnouncementsButton").addEventListener("click", async function() {
+        if (!window.confirm("WARNING: This will permanently delete ALL announcements. Continue?")) return;
+
+        const confirmation = window.prompt('Type CLEAR ALL ANNOUNCEMENTS to confirm:');
+        if (confirmation !== "CLEAR ALL ANNOUNCEMENTS") {
+            showSectionMessage("announcementMessageBox", "Deletion cancelled. Confirmation did not match.", "info");
+            return;
+        }
+
+        const button = this;
+        button.disabled = true;
+
+        try {
+            const data = await adminRequest(
+                "/api/admin/announcements?confirm=CLEAR_ALL_ANNOUNCEMENTS",
+                { method: "DELETE" }
+            );
+            showSectionMessage(
+                "announcementMessageBox",
+                errorMessage(data, "All announcements have been deleted."),
+                "success"
+            );
+            await loadAnnouncements();
+        } catch (error) {
+            showSectionMessage("announcementMessageBox", error.message, "error");
+        } finally {
+            button.disabled = false;
+        }
+    });
+
+    document.getElementById("announcementForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const button = document.getElementById("publishButton");
+        button.disabled = true;
+        button.textContent = "Publishing...";
+
+        try {
+            const data = await adminRequest("/api/admin/announcements", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+                body: new URLSearchParams(new FormData(form)).toString()
             });
 
-        document.getElementById("refreshAnnouncements")
-            .addEventListener("click", loadAnnouncements);
+            showSectionMessage(
+                "announcementMessageBox",
+                errorMessage(data, "Announcement published successfully."),
+                "success"
+            );
+            form.reset();
+            await loadAnnouncements();
+        } catch (error) {
+            showSectionMessage("announcementMessageBox", error.message, "error");
+        } finally {
+            button.disabled = false;
+            button.textContent = "Publish Announcement";
+        }
+    });
 
-        // COMPLAINTS
+    // COMPLAINTS
 
-        async function loadComplaints() {
-            const list = document.getElementById("complaintsList");
-            const count = document.getElementById("complaintCount");
+    async function loadComplaints() {
+        const list = document.getElementById("complaintsList");
+        const count = document.getElementById("complaintCount");
+        list.replaceChildren();
 
+        const loading = document.createElement("div");
+        loading.className = "empty-state";
+        loading.textContent = "Loading complaints...";
+        list.appendChild(loading);
+
+        try {
+            const data = await adminRequest("/api/admin/complaints");
+            const complaints = Array.isArray(data) ? data : [];
+
+            count.textContent = complaints.length +
+                (complaints.length === 1 ? " complaint" : " complaints");
             list.replaceChildren();
 
-            const loading = document.createElement("div");
-            loading.className = "empty-state";
-            loading.textContent = "Loading complaints...";
-            list.appendChild(loading);
-
-            try {
-                const response = await fetch("/api/admin/complaints", {
-                    credentials: "same-origin",
-                    headers: { "Accept": "application/json" }
-                });
-
-                if (await handleAccessFailure(response)) {
-                    count.textContent = "Admin access required";
-                    list.replaceChildren();
-                    return;
-                }
-
-                const data = await readResponse(response);
-
-                if (!response.ok) {
-                    throw new Error(errorMessage(
-                        data, "Could not load complaints."
-                    ));
-                }
-
-                const complaints = Array.isArray(data) ? data : [];
-
-                count.textContent = complaints.length +
-                    (complaints.length === 1
-                        ? " complaint"
-                        : " complaints");
-
-                list.replaceChildren();
-
-                if (complaints.length === 0) {
-                    const empty = document.createElement("div");
-                    empty.className = "empty-state";
-                    empty.textContent = "There are no complaints yet.";
-                    list.appendChild(empty);
-                    return;
-                }
-
-                complaints.forEach(function (complaint) {
-                    const card = document.createElement("article");
-                    card.className = "record-card";
-
-                    const heading = document.createElement("h3");
-                    heading.textContent =
-                        complaint.subject || "Untitled complaint";
-
-                    const status = document.createElement("span");
-                    status.className = "status-label";
-                    status.textContent = complaint.status || "Unknown";
-
-                    const reference = document.createElement("p");
-                    reference.textContent =
-                        "Reference: #" + complaint.id;
-
-                    const student = document.createElement("p");
-                    student.textContent =
-                        "Student ID: " + (complaint.studentId || "Unavailable");
-
-                    const category = document.createElement("p");
-                    category.textContent =
-                        "Category: " + (complaint.category || "Other");
-
-                    const description = document.createElement("p");
-                    description.textContent =
-                        complaint.description || "No description provided.";
-
-                    const date = document.createElement("div");
-                    date.className = "record-date";
-                    date.textContent =
-                        "Submitted: " + (complaint.createdAt || "Date unavailable");
-
-                    card.appendChild(heading);
-                    card.appendChild(status);
-                    card.appendChild(reference);
-                    card.appendChild(student);
-                    card.appendChild(category);
-                    card.appendChild(description);
-                    card.appendChild(date);
-
-                    list.appendChild(card);
-                });
-
-            } catch (error) {
-                count.textContent = "Unable to load complaints";
-                list.replaceChildren();
-
-                const message = document.createElement("div");
-                message.className = "empty-state";
-                message.textContent = error.message;
-                list.appendChild(message);
+            if (complaints.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty-state";
+                empty.textContent = "There are no complaints yet.";
+                list.appendChild(empty);
+                return;
             }
+
+            complaints.forEach(function(complaint) {
+                const card = document.createElement("article");
+                card.className = "record-card";
+
+                const heading = document.createElement("h3");
+                heading.textContent = complaint.subject || "Untitled complaint";
+
+                const status = document.createElement("span");
+                status.className = "status-label";
+                status.textContent = complaint.status || "Unknown";
+
+                const reference = document.createElement("p");
+                reference.textContent = "Reference: #" + complaint.id;
+
+                const student = document.createElement("p");
+                student.textContent = "Student ID: " + (complaint.studentId || "Unavailable");
+
+                const category = document.createElement("p");
+                category.textContent = "Category: " + (complaint.category || "Other");
+
+                const description = document.createElement("p");
+                description.textContent = complaint.description || "No description provided.";
+
+                const date = document.createElement("div");
+                date.className = "record-date";
+                date.textContent = "Submitted: " + (complaint.createdAt || "Date unavailable");
+
+                [heading, status, reference, student, category, description, date]
+                    .forEach(function(element) { card.appendChild(element); });
+
+                list.appendChild(card);
+            });
+        } catch (error) {
+            count.textContent = "Unable to load complaints";
+            list.replaceChildren();
+            const message = document.createElement("div");
+            message.className = "empty-state";
+            message.textContent = error.message;
+            list.appendChild(message);
         }
+    }
 
-        document.getElementById("refreshComplaints")
-            .addEventListener("click", loadComplaints);
+    document.getElementById("refreshComplaints").addEventListener("click", loadComplaints);
 
-        // LOGOUT
+    // LOGOUT
 
-        document.getElementById("logoutButton")
-            .addEventListener("click", async function () {
-                const button = this;
-                button.disabled = true;
-                button.textContent = "Logging out...";
+    document.getElementById("logoutButton").addEventListener("click", async function() {
+        const button = this;
+        button.disabled = true;
+        button.textContent = "Logging out...";
 
-                try {
-                    const response = await fetch("/api/logout", {
-                        method: "POST",
-                        credentials: "same-origin"
-                    });
-
-                    if (!response.ok) {
-                        throw new Error("Logout request failed.");
-                    }
-
-                    localStorage.removeItem("adminLoggedIn");
-                    localStorage.removeItem("userType");
-                    localStorage.removeItem("studentId");
-
-                    window.location.replace("/login.html");
-
-                } catch (error) {
-                    button.disabled = false;
-                    button.textContent = "Logout";
-
-                    globalMessage.className = "message error";
-                    globalMessage.textContent =
-                        "Could not complete logout. Please try again.";
-                }
+        try {
+            const response = await fetch("/api/logout", {
+                method: "POST",
+                credentials: "same-origin"
             });
 
-        // Open the students panel first.
-        showPanel("studentsPanel");
-    </script>
+            if (!response.ok) throw new Error("Logout request failed.");
+
+            localStorage.removeItem("adminLoggedIn");
+            localStorage.removeItem("userType");
+            localStorage.removeItem("studentId");
+            window.location.replace("/login.html");
+        } catch (error) {
+            button.disabled = false;
+            button.textContent = "Logout";
+            globalMessage.className = "message error";
+            globalMessage.textContent = "Could not complete logout. Please try again.";
+        }
+    });
+
+    showPanel("studentsPanel");
+</script>
 </body>
 </html>
