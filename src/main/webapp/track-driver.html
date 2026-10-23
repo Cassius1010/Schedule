@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172554">
+    <title>Track My Driver | Schedule</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4f6f8;
+            font-family: Arial, sans-serif;
+            color: #172033;
+        }
+
+        .tracking-wrap {
+            max-width: 900px;
+            margin: 28px auto;
+            padding: 20px;
+        }
+
+        .tracking-card {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 4px 18px #00000010;
+        }
+
+        #driverMap {
+            height: 420px;
+            border-radius: 10px;
+            margin-top: 16px;
+        }
+
+        .tracking-status {
+            margin: 12px 0;
+            padding: 12px;
+            background: #eef2ff;
+            border-radius: 8px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .tracking-wrap {
+                padding: 12px;
+            }
+
+            #driverMap {
+                height: 360px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<main class="tracking-wrap">
+    <a class="back-link" href="/dashboard.html">
+        ← Back to Dashboard
+    </a>
+
+    <section class="tracking-card">
+        <h1>Track My Driver</h1>
+
+        <p>
+            This map shows only the driver assigned to your student account,
+            when that driver has enabled GPS sharing.
+        </p>
+
+        <p id="trackingStatus"
+           class="tracking-status"
+           role="status"
+           aria-live="polite">
+            Loading your assigned driver's location...
+        </p>
+
+        <div id="driverMap"
+             aria-label="Map showing your assigned driver's location">
+        </div>
+
+        <button id="refreshDriverLocation"
+                class="primary-button"
+                type="button"
+                style="margin-top:16px">
+            Refresh Location
+        </button>
+    </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    const trackingStatus = document.getElementById("trackingStatus");
+
+    const map = L.map("driverMap").setView([-26.2041, 28.0473], 11);
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+    let driverMarker = null;
+
+    async function refreshDriverLocation() {
+        trackingStatus.textContent =
+            "Checking your assigned driver's location...";
+
+        try {
+            const response = await fetch(
+                "/api/student/tracking/driver",
+                { credentials: "same-origin" }
+            );
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Location unavailable."
+                );
+            }
+
+            const point = [data.latitude, data.longitude];
+
+            if (!driverMarker) {
+                driverMarker = L.marker(point)
+                    .addTo(map)
+                    .bindPopup("Your assigned driver");
+            } else {
+                driverMarker.setLatLng(point);
+            }
+
+            map.setView(point, 15);
+
+            trackingStatus.textContent =
+                "Driver " + data.driverId +
+                " location updated at " +
+                new Date(data.lastUpdated).toLocaleTimeString() + ".";
+
+        } catch (error) {
+            trackingStatus.textContent = error.message;
+        }
+    }
+
+    document.getElementById("refreshDriverLocation")
+        .addEventListener("click", refreshDriverLocation);
+
+    refreshDriverLocation();
+    setInterval(refreshDriverLocation, 15000);
+</script>
+</body>
+</html>

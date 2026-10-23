@@ -4,118 +4,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Residence Voting</title>
+    <meta name="theme-color" content="#172554">
+    <title>Student Dashboard | Residence Voting</title>
+
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <style>
-        .hero {
-            min-height: auto;
-            padding: 25px 20px 10px;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6f8;
+            color: #172554;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: #172554;
+            color: white;
+            padding: 16px 22px;
             display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            text-align: center;
-        }
-
-        .hero-content {
-            max-width: 700px;
-        }
-
-        .hero-content h1 {
-            font-size: 40px;
-            margin-bottom: 10px;
-        }
-
-        .hero-content p {
-            font-size: 18px;
-            line-height: 1.5;
-            margin-bottom: 5px;
-        }
-
-        .dashboard-content {
-            width: min(100% - 32px, 1000px);
-            margin: 0 auto;
-            padding-top: 0;
-            padding-bottom: 40px;
-        }
-
-        .section-heading {
-            margin: 10px 0 12px;
-            text-align: center;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 16px;
-            margin-top: 20px;
-        }
-
-        .feature-card {
-            display: flex;
-            flex-direction: column;
             justify-content: space-between;
+            align-items: center;
             gap: 12px;
-            padding: 20px;
-            border: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .navbar button,
+        .primary-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .navbar button {
+            background: white;
+            color: #172554;
+        }
+
+        .container {
+            width: min(1100px, 94%);
+            margin: 25px auto;
+        }
+
+        .welcome {
+            margin-bottom: 22px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: white;
             border-radius: 12px;
-            background: #ffffff;
-            color: #1f2937;
-            text-decoration: none;
-            text-align: left;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-            transition: transform 0.2s, box-shadow 0.2s;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+            margin-bottom: 18px;
         }
 
-        .feature-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.10);
+        .card h3 {
+            margin-top: 0;
         }
 
-        .feature-icon {
-            font-size: 28px;
-        }
-
-        .feature-card h3 {
-            margin: 0;
-            color: #172b4d;
-        }
-
-        .feature-card p {
-            margin: 0;
+        .card p {
             color: #64748b;
             line-height: 1.5;
         }
 
-        .feature-link {
+        .card a {
+            display: inline-block;
+            margin-top: 8px;
             color: #2563eb;
-            font-weight: 600;
+            text-decoration: none;
+            font-weight: bold;
         }
 
-        @media (max-width: 700px) {
-            .hero {
-                padding: 20px 15px 8px;
+        .tracking-section {
+            margin-top: 24px;
+        }
+
+        #studentDriverMap {
+            height: 400px;
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 16px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        #driverTrackingStatus {
+            margin: 12px 0;
+            padding: 12px;
+            background: #eff6ff;
+            border-radius: 8px;
+            color: #1e40af;
+            line-height: 1.5;
+        }
+
+        .tracking-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .secondary-button {
+            background: #e2e8f0;
+            color: #172554;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 16px;
+            cursor: pointer;
+        }
+
+        .driver-list {
+            margin-top: 12px;
+        }
+
+        .driver-item {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            line-height: 1.5;
+        }
+
+        .driver-item:last-child {
+            border-bottom: none;
+        }
+
+        .online-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            background: #16a34a;
+            border-radius: 50%;
+            margin-right: 7px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 14px;
             }
 
-            .hero-content h1 {
-                font-size: 30px;
+            .container {
+                width: 92%;
+                margin-top: 18px;
             }
 
-            .hero-content p {
-                font-size: 16px;
+            #studentDriverMap {
+                height: 330px;
             }
 
-            .dashboard-content {
-                width: calc(100% - 24px);
-            }
-
-            .feature-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-                margin-top: 14px;
-            }
-
-            .feature-card {
+            .card {
                 padding: 16px;
             }
         }
@@ -123,124 +193,306 @@
 </head>
 
 <body>
+    <nav class="navbar">
+        <h2>Residence Voting</h2>
+        <button type="button" onclick="logout()">Log Out</button>
+    </nav>
 
-<nav class="navbar">
-    <div class="logo">
-        <img src="/icons/logo-512.png" alt="Residence Voting Logo">
-        <span>Residence Voting</span>
-    </div>
+    <main class="container">
+        <section class="welcome">
+            <h1>Student Dashboard</h1>
+            <p id="welcomeMessage">Welcome to your residence dashboard.</p>
+        </section>
 
-    <div class="nav-links">
-        <a href="/dashboard.html">Dashboard</a>
-        <a href="/index.html" onclick="logout(event)">Logout</a>
-    </div>
-</nav>
+        <section class="card-grid">
+            <div class="card">
+                <h3>Transport Voting</h3>
+                <p>Submit your transport vote for the available schedule.</p>
+                <a href="/vote.html">Open Voting</a>
+            </div>
 
-<section class="hero">
-    <div class="hero-content">
-        <h1>Residence Voting Dashboard</h1>
-        <p>Welcome to your residence dashboard.</p>
-        <p>Access your residence services below.</p>
-    </div>
-</section>
+            <div class="card">
+                <h3>Announcements</h3>
+                <p>Check the latest residence announcements.</p>
+                <a href="/announcements.html">View Announcements</a>
+            </div>
 
-<main class="dashboard-content">
-	
-	<h2 class="section-heading">Voting</h2>
+            <div class="card">
+                <h3>My Profile</h3>
+                <p>View your student account information.</p>
+                <a href="/profile.html">Open Profile</a>
+            </div>
 
-	<div class="results-box">
-	    <div class="dashboard-buttons">
-	        <a href="/vote.html" class="dashboard-button">
-	            Cast Your Vote
-	        </a>
-	    </div>
-	</div>
+            <div class="card">
+                <h3>Complaints & Support</h3>
+                <p>Submit an issue or request assistance.</p>
+                <a href="/complaints.html">Get Support</a>
+            </div>
+        </section>
 
+        <section class="tracking-section card">
+            <h2>Track Online Drivers</h2>
+            <p>
+                View drivers who are currently sharing a recent GPS location.
+                No driver assignment is required.
+            </p>
 
-    <h2 class="section-heading">Residence Services</h2>
+            <div id="driverTrackingStatus" role="status" aria-live="polite">
+                Open the map to check for online drivers.
+            </div>
 
-    <div class="feature-grid">
+            <div class="tracking-buttons">
+                <button class="primary-button"
+                        type="button"
+                        onclick="openDriverTracking()">
+                    Show Online Drivers
+                </button>
 
-        <a href="/announcements.html" class="feature-card">
-            <span class="feature-icon" aria-hidden="true">📢</span>
-            <h3>Announcements</h3>
-            <p>Read important residence notices and updates.</p>
-            <span class="feature-link">View announcements →</span>
-        </a>
+                <button class="secondary-button"
+                        type="button"
+                        onclick="refreshOnlineDrivers()">
+                    Refresh Locations
+                </button>
+            </div>
 
-        <a href="/profile.html" class="feature-card">
-            <span class="feature-icon" aria-hidden="true">👤</span>
-            <h3>My Profile</h3>
-            <p>View your student account information.</p>
-            <span class="feature-link">View profile →</span>
-        </a>
+            <div id="studentDriverMap"
+                 role="region"
+                 aria-label="Map showing online driver locations"></div>
 
-        <a href="/voting-history.html" class="feature-card">
-            <span class="feature-icon" aria-hidden="true">🗳️</span>
-            <h3>My Voting History</h3>
-            <p>Review your previous transport votes.</p>
-            <span class="feature-link">View history →</span>
-        </a>
+            <div class="driver-list">
+                <h3>Drivers Sharing GPS</h3>
+                <div id="onlineDriverList">
+                    No locations loaded yet.
+                </div>
+            </div>
+        </section>
+    </main>
 
-        <a href="/notifications.html" class="feature-card">
-            <span class="feature-icon" aria-hidden="true">🔔</span>
-            <h3>Notifications</h3>
-            <p>Check updates and important messages.</p>
-            <span class="feature-link">View notifications →</span>
-        </a>
+    <footer>
+        Residence Voting System
+    </footer>
 
-        <a href="/complaints.html" class="feature-card">
-            <span class="feature-icon" aria-hidden="true">📝</span>
-            <h3>Complaints &amp; Support</h3>
-            <p>Submit a complaint or request assistance.</p>
-            <span class="feature-link">Get support →</span>
-        </a>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-        <a href="/residence-information.html" class="feature-card">
-            <span class="feature-icon" aria-hidden="true">🏠</span>
-            <h3>Residence Information</h3>
-            <p>Find residence information and contact details.</p>
-            <span class="feature-link">View information →</span>
-        </a>
+    <script>
+        let studentDriverMap = null;
+        let onlineDriverMarkers = [];
+        let driverRefreshTimer = null;
+        let trackingOpened = false;
 
-    </div>
+        const storedUserType = localStorage.getItem("userType");
+        const storedStudentId = localStorage.getItem("studentId");
 
-</main>
+        if (storedUserType !== "tenant" || !storedStudentId) {
+            window.location.replace("/login.html");
+        } else {
+            document.getElementById("welcomeMessage").textContent =
+                "Welcome, " + storedStudentId + ".";
+        }
 
-<script>
-    // Check that a student is logged in on this browser.
-    if (
-        localStorage.getItem("userType") !== "tenant" ||
-        !localStorage.getItem("studentId")
-    ) {
-        window.location.replace("/login.html");
-    }
+        function setTrackingStatus(message) {
+            document.getElementById("driverTrackingStatus").textContent =
+                message;
+        }
 
-    // Log out from the server and clear local login information.
-    async function logout(event) {
-        event.preventDefault();
-
-        try {
-            const response = await fetch("/api/logout", {
-                method: "POST",
-                credentials: "same-origin"
-            });
-
-            if (!response.ok) {
-                alert("Logout failed. Please try again.");
+        function openDriverTracking() {
+            if (typeof L === "undefined") {
+                setTrackingStatus(
+                    "The map could not load. Check your internet connection and try again."
+                );
                 return;
             }
 
-            localStorage.removeItem("studentId");
-            localStorage.removeItem("userType");
+            if (!studentDriverMap) {
+                studentDriverMap = L.map("studentDriverMap").setView(
+                    [-26.2041, 28.0473],
+                    11
+                );
 
-            window.location.replace("/index.html");
+                L.tileLayer(
+                    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    {
+                        attribution: "&copy; OpenStreetMap contributors",
+                        maxZoom: 19
+                    }
+                ).addTo(studentDriverMap);
+            }
 
-        } catch (error) {
-            alert("Could not contact the server. Please try again.");
+            trackingOpened = true;
+
+            setTimeout(function () {
+                studentDriverMap.invalidateSize();
+            }, 100);
+
+            refreshOnlineDrivers();
+
+            if (driverRefreshTimer) {
+                clearInterval(driverRefreshTimer);
+            }
+
+            driverRefreshTimer = setInterval(
+                refreshOnlineDrivers,
+                10000
+            );
         }
-    }
-</script>
 
+        async function refreshOnlineDrivers() {
+            if (!trackingOpened || !studentDriverMap) {
+                setTrackingStatus("Select Show Online Drivers to open the map.");
+                return;
+            }
+
+            setTrackingStatus("Checking for online drivers...");
+
+            try {
+                const response = await fetch(
+                    "/api/student/tracking/drivers",
+                    {
+                        method: "GET",
+                        credentials: "same-origin",
+                        cache: "no-store"
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    setTrackingStatus(
+                        data.message || "Could not load driver locations."
+                    );
+                    return;
+                }
+
+                if (!Array.isArray(data)) {
+                    setTrackingStatus(
+                        "The server returned an unexpected response."
+                    );
+                    return;
+                }
+
+                onlineDriverMarkers.forEach(function (marker) {
+                    studentDriverMap.removeLayer(marker);
+                });
+
+                onlineDriverMarkers = [];
+
+                const list = document.getElementById("onlineDriverList");
+                list.replaceChildren();
+
+                const positions = [];
+                let validCount = 0;
+
+                data.forEach(function (driver) {
+                    const latitude = Number(driver.latitude);
+                    const longitude = Number(driver.longitude);
+
+                    if (
+                        !Number.isFinite(latitude) ||
+                        !Number.isFinite(longitude) ||
+                        latitude < -90 ||
+                        latitude > 90 ||
+                        longitude < -180 ||
+                        longitude > 180
+                    ) {
+                        return;
+                    }
+
+                    const driverName = String(
+                        driver.driverId || "Driver"
+                    );
+
+                    const marker = L.marker(
+                        [latitude, longitude]
+                    ).addTo(studentDriverMap);
+
+                    marker.bindPopup(
+                        "Online driver: " + escapeHtml(driverName)
+                    );
+
+                    onlineDriverMarkers.push(marker);
+                    positions.push([latitude, longitude]);
+                    validCount++;
+
+                    const item = document.createElement("div");
+                    item.className = "driver-item";
+
+                    const dot = document.createElement("span");
+                    dot.className = "online-dot";
+
+                    const name = document.createElement("strong");
+                    name.textContent = driverName;
+
+                    const line = document.createElement("div");
+                    line.textContent = "Sharing a recent GPS location";
+
+                    item.appendChild(dot);
+                    item.appendChild(name);
+                    item.appendChild(line);
+
+                    list.appendChild(item);
+                });
+
+                if (validCount === 0) {
+                    list.textContent = "No drivers are currently sharing a recent GPS location.";
+                    setTrackingStatus(
+                        "No online driver locations are available right now."
+                    );
+                    studentDriverMap.setView([-26.2041, 28.0473], 11);
+                    return;
+                }
+
+                if (positions.length === 1) {
+                    studentDriverMap.setView(positions[0], 16);
+                } else {
+                    studentDriverMap.fitBounds(
+                        positions,
+                        { padding: [30, 30], maxZoom: 16 }
+                    );
+                }
+
+                setTrackingStatus(
+                    validCount + " online driver(s) found. Locations refresh every 10 seconds."
+                );
+            } catch (error) {
+                setTrackingStatus(
+                    "Could not contact the server. Check that the application is running and try again."
+                );
+            }
+        }
+
+        function escapeHtml(value) {
+            return value.replace(/[&<>"']/g, function (character) {
+                const replacements = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return replacements[character];
+            });
+        }
+
+        async function logout() {
+            if (driverRefreshTimer) {
+                clearInterval(driverRefreshTimer);
+            }
+
+            try {
+                await fetch("/api/logout", {
+                    method: "POST",
+                    credentials: "same-origin"
+                });
+            } catch (error) {
+                // Continue clearing local session information.
+            }
+
+            localStorage.removeItem("userType");
+            localStorage.removeItem("studentId");
+
+            window.location.replace("/login.html");
+        }
+    </script>
 </body>
 </html>
